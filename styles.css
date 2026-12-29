@@ -1149,9 +1149,9 @@ body {
   color: #0F172A;
 }
 
-.apbd-row-total td {
+.civic-table tbody tr.apbd-row-total td {
   background-color: #0B3B5C;
-  color: #FFFFFF;
+  color: #FFFFFF !important;
   font-weight: 800;
 }
 
