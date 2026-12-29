@@ -1,32 +1,21 @@
-/* Data LRA dan metadata dokumen PantauCilegon.
-   Nilai realisasi disajikan terpisah menurut jenis laporan dan periode. */
+/* Dataset sumber resmi tambahan PantauCilegon.
+   Rencana KUA/PPAS, APBD perubahan, dan realisasi LRA adalah tahapan berbeda. */
 window.PANTAU_LRA = {
   periods: [
-    {
-      id: "audited-2025", label: "LRA Kota Cilegon TA 2025 (Audited)", period: "1 Januari–31 Desember 2025",
-      status: "Audited", source: "LRA Kota Cilegon 2025 dan 2024 (Audited)",
-      revenue: 2123104073761.14, revenueBudget: 2150509637554,
-      pad: 975582124301.14, padBudget: 921833438491,
-      expense: 2021407801255.14, expenseBudget: 2175254764787,
-      surplus: 101696272506
-    },
-    {
-      id: "consolidated-apr-2026", label: "LRA Konsolidasi per 30 April 2026", period: "1 Januari–30 April 2026",
-      status: "Konsolidasi sementara", source: "LRA Konsolidasi per 30 April 2026",
-      revenue: 495697397294, revenueBudget: 1935841743000,
-      pad: 246097778900, padBudget: 1030644278423,
-      expense: 465581900343, expenseBudget: 2001841743000,
-      surplus: 30115496951
-    }
+    {id:"audited-2025",label:"LRA Kota Cilegon TA 2025 (Audited)",period:"1 Januari–31 Desember 2025",status:"Audited",source:"LRA Kota Cilegon 2025 dan 2024 (Audited)",revenue:2123104073761.14,revenueBudget:2150509637554,pad:975582124301.14,padBudget:921833438491,expense:2021407801255.14,expenseBudget:2175254764787,surplus:101696272506},
+    {id:"consolidated-apr-2026",label:"LRA Konsolidasi per 30 April 2026",period:"1 Januari–30 April 2026",status:"Konsolidasi sementara",source:"LRA Konsolidasi per 30 April 2026",revenue:495697397294,revenueBudget:1935841743000,pad:246097778900,padBudget:1030644278423,expense:465581900343,expenseBudget:2001841743000,surplus:30115496951}
   ],
-  documents: [
-    {id:"lra-konsolidasi-2025",title:"LRA Konsolidasi Kota Cilegon Tahun 2025",category:"Laporan Realisasi Anggaran",issuer:"Pemerintah Kota Cilegon",status:"Laporan konsolidasi",summary:"Laporan realisasi anggaran pemerintah daerah secara konsolidasi untuk tahun anggaran 2025. Seri ini harus dibaca terpisah dari LRA audited dan laporan lingkup perangkat daerah."},
-    {id:"lra-audited-2025",title:"LRA Kota Cilegon Tahun 2025 dan 2024 (Audited)",category:"Laporan Realisasi Anggaran",issuer:"Pemerintah Kota Cilegon",status:"Audited",summary:"Laporan realisasi anggaran dua tahun yang telah diaudit. Menjadi rujukan utama untuk perbandingan realisasi pendapatan, PAD, belanja, dan surplus/defisit tahun 2025."},
-    {id:"lra-bpkpad-2025",title:"LRA BPKPAD Kota Cilegon Tahun Anggaran 2025",category:"Laporan Perangkat Daerah",issuer:"BPKPAD Kota Cilegon",status:"Laporan perangkat daerah",summary:"Laporan realisasi pada lingkup BPKPAD. Cakupan akun dan pagunya berbeda dari LRA pemerintah kota sehingga tidak boleh dijumlahkan atau dibandingkan langsung sebagai total APBD."},
-    {id:"lra-konsolidasi-apr-2026",title:"LRA Konsolidasi per 30 April 2026",category:"Laporan Realisasi Anggaran",issuer:"Pemerintah Kota Cilegon",status:"Realisasi berjalan",summary:"Realisasi kumulatif sampai 30 April 2026. Angka ini merupakan capaian empat bulan pertama, bukan realisasi satu tahun penuh."},
-    {id:"rkpd-2026-i",title:"RKPD Kota Cilegon Tahun 2026 — Buku I",category:"Dokumen Perencanaan",issuer:"Pemerintah Kota Cilegon",status:"Dokumen perencanaan",summary:"Dokumen rencana kerja pemerintah daerah yang memuat arah kebijakan, evaluasi pembangunan, dan kerangka umum perencanaan daerah tahun 2026."},
-    {id:"rkpd-2026-ii",title:"RKPD Kota Cilegon Tahun 2026 — Buku II",category:"Dokumen Perencanaan",issuer:"Pemerintah Kota Cilegon",status:"Dokumen perencanaan",summary:"Bagian lanjutan RKPD yang memuat rincian rencana kerja, program, kegiatan, dan target pembangunan perangkat daerah tahun 2026."},
-    {id:"kua-2026",title:"Kebijakan Umum Anggaran (KUA) TA 2026",category:"Dokumen Penganggaran",issuer:"Pemerintah Kota Cilegon",status:"Dokumen penganggaran",summary:"Dokumen kebijakan umum anggaran yang menjadi landasan penyusunan prioritas dan plafon anggaran sementara tahun anggaran 2026."},
-    {id:"ppas-2026",title:"Prioritas dan Plafon Anggaran Sementara (PPAS) TA 2026",category:"Dokumen Penganggaran",issuer:"Pemerintah Kota Cilegon",status:"Dokumen penganggaran",summary:"Dokumen yang menjabarkan prioritas pembangunan dan plafon anggaran sementara sebagai dasar pembahasan rancangan APBD 2026."}
+  planning2026:{title:"KUA Kota Cilegon TA 2026",status:"Target kebijakan anggaran; bukan realisasi",revenue:1916841743000,pad:980000000000,transfer:936841743000,expense:1951841743000,operating:1770389521662.64,capital:170841262337.36,unexpected:10610959000,sourcePages:"Tabel 2 halaman tercetak 36; Tabel 3 halaman tercetak 44",notes:["Target pendapatan KUA belum memperhitungkan Dana Insentif Fiskal, Bantuan Keuangan Provinsi Banten, dan DAK Fisik.","Proyeksi belanja KUA juga belum memasukkan sumber DIF, Bantuan Keuangan Provinsi, dan DAK Fisik; penyesuaian dilakukan setelah alokasi ditetapkan.","KUA merupakan pedoman kebijakan dan dasar penyusunan PPAS/RAPBD, bukan bukti realisasi."]},
+  documents:[
+    {id:"lra-konsolidasi-2025",title:"LRA Konsolidasi Kota Cilegon Tahun 2025",category:"Laporan Realisasi Anggaran",issuer:"Pemerintah Kota Cilegon",year:"2025",period:"1 Januari–31 Desember 2025",status:"Laporan konsolidasi",summary:"Laporan realisasi pemerintah daerah secara konsolidasi. Dibaca terpisah dari LRA audited dan laporan perangkat daerah.",fileAvailable:false},
+    {id:"lra-audited-2025",title:"LRA Kota Cilegon Tahun 2025 dan 2024 (Audited)",category:"Laporan Realisasi Anggaran",issuer:"Pemerintah Kota Cilegon",year:"2025–2024",period:"Tahun anggaran 2025 dan 2024",status:"Audited",summary:"Laporan realisasi anggaran dua tahun yang telah diaudit.",fileAvailable:false},
+    {id:"lra-bpkpad-2025",title:"LRA BPKPAD Kota Cilegon TA 2025",category:"Laporan Perangkat Daerah",issuer:"BPKPAD Kota Cilegon",year:"2025",period:"Tahun Anggaran 2025",status:"Laporan perangkat daerah",summary:"Cakupan BPKPAD berbeda dari total pemerintah kota; tidak dijumlahkan atau dibandingkan langsung sebagai total APBD.",fileAvailable:false},
+    {id:"lra-konsolidasi-apr-2026",title:"LRA Konsolidasi Kota Cilegon per 30 April 2026",category:"Laporan Realisasi Anggaran",issuer:"Pemerintah Kota Cilegon",year:"2026",period:"1 Januari–30 April 2026",status:"Realisasi berjalan",summary:"Realisasi kumulatif empat bulan pertama, bukan capaian satu tahun penuh.",fileAvailable:false},
+    {id:"rkpd-2026-i",title:"RKPD Kota Cilegon Tahun 2026 — Buku I",category:"Dokumen Perencanaan",issuer:"Pemerintah Kota Cilegon",year:"2026",period:"Tahun perencanaan 2026",status:"Dokumen perencanaan",summary:"Memuat evaluasi pembangunan, kondisi dan analisis daerah, kerangka ekonomi makro, serta arah kebijakan pembangunan.",fileAvailable:false},
+    {id:"rkpd-2026-ii",title:"RKPD Kota Cilegon Tahun 2026 — Buku II",category:"Dokumen Perencanaan",issuer:"Pemerintah Kota Cilegon",year:"2026",period:"Tahun perencanaan 2026",status:"Dokumen perencanaan",summary:"Memuat rincian rencana kerja, program, kegiatan, dan target perangkat daerah.",fileAvailable:false},
+    {id:"kua-2026",title:"Kebijakan Umum Anggaran (KUA) Kota Cilegon TA 2026",category:"Dokumen Penganggaran",issuer:"BPKPAD Kota Cilegon",year:"2026",period:"Tahun Anggaran 2026",status:"Dokumen kebijakan anggaran",summary:"Target KUA: pendapatan Rp1.916.841.743.000; PAD Rp980.000.000.000; transfer Rp936.841.743.000; belanja Rp1.951.841.743.000. Proyeksi belum memasukkan DIF, bantuan keuangan provinsi, dan DAK fisik.",fileAvailable:false},
+    {id:"ppas-2026",title:"Prioritas dan Plafon Anggaran Sementara (PPAS) Kota Cilegon TA 2026",category:"Dokumen Penganggaran",issuer:"Pemerintah Kota Cilegon bersama DPRD Kota Cilegon",year:"2026",period:"Tahun Anggaran 2026",status:"Dokumen penganggaran sementara",summary:"Prioritas pembangunan dan plafon sementara sebagai pedoman penyusunan RKA-SKPD; berbeda dari APBD penetapan.",fileAvailable:false},
+    {id:"perda-perubahan-apbd-2025",title:"Perda Kota Cilegon Nomor 7 Tahun 2025 tentang Perubahan APBD TA 2025",category:"Regulasi Anggaran",issuer:"Pemerintah Kota Cilegon dan DPRD Kota Cilegon",year:"2025",period:"Perubahan Tahun Anggaran 2025",status:"Peraturan daerah ditetapkan",summary:"APBD setelah perubahan Rp2.175.254.764.787; pendapatan Rp2.150.509.637.554 (PAD Rp921.833.438.491; transfer Rp1.228.676.199.063); belanja Rp2.175.254.764.787; pembiayaan netto Rp24.745.127.233. Angka ini merupakan anggaran perubahan, bukan realisasi audited.",fileAvailable:false},
+    {id:"bps-statistik-daerah-2025",title:"Statistik Daerah Kota Cilegon 2025",category:"Statistik Daerah",issuer:"Badan Pusat Statistik Kota Cilegon",year:"2025",period:"Publikasi 2025; indikator tertentu merujuk 2024",status:"Publikasi statistik resmi",summary:"Publikasi BPS Volume 16 (Katalog 1101002.3672; ISSN 2087-5479). Memuat penduduk, ketenagakerjaan, pendidikan, kesehatan, kemiskinan, industri dan sektor lain. Indikator yang ditampilkan antara lain penduduk proyeksi 2023 sebanyak 455.617 jiwa; industri pengolahan menyumbang 56,16% PDRB; TPAK 60,83%; sekitar 6 dari 100 angkatan kerja merupakan pengangguran.",fileAvailable:false}
   ]
 };
