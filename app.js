@@ -1120,16 +1120,123 @@
      VIEW 3: MONITORING PROGRAM & PROYEK
      ------------------------------------------------------------------------ */
   function renderMonitoring(container) {
+    const f = state.monitorFilters;
+    let filtered = state.data.projects.slice();
+    if (f.kecamatan !== 'Semua') filtered = filtered.filter((p) => p.kecamatan === f.kecamatan);
+    if (f.status !== 'Semua') filtered = filtered.filter((p) => p.status === f.status);
+    if (f.opdId !== 'Semua') filtered = filtered.filter((p) => p.opdId === f.opdId);
+    if (f.q.trim()) {
+      const q = f.q.toLowerCase();
+      filtered = filtered.filter((p) => p.nama.toLowerCase().includes(q) || p.id.toLowerCase().includes(q) || p.kelurahan.toLowerCase().includes(q));
+    }
+
+    const kecTiles = SEED.kecamatan.map((k) => {
+      const prjs = state.data.projects.filter((p) => p.kecamatan === k.nama);
+      const avg = prjs.length ? Math.round(prjs.reduce((s, p) => s + p.fisik, 0) / prjs.length) : 0;
+      const selected = f.kecamatan === k.nama;
+      return '<button type="button" class="kec-tile ' + (selected ? 'is-selected' : '') + '" data-kec-pick="' + escapeHtml(k.nama) + '">' +
+        '<div class="flex items-start justify-between gap-1">' +
+          '<div class="text-sm font-extrabold">' + escapeHtml(k.nama) + '</div>' +
+          '<span class="font-mono-num text-[11px] font-bold kec-muted">' + k.kelurahan.length + ' kel</span>' +
+        '</div>' +
+        '<div class="text-[11px] kec-muted mt-0.5">' + prjs.length + ' proyek • ' + fmtNum(k.penduduk2020) + ' jiwa</div>' +
+        '<div class="mt-2.5 h-1.5 w-full rounded-full kec-bar-track bg-slate-200 overflow-hidden"><div class="h-full rounded-full kec-bar-fill" style="width:' + avg + '%;background:' + (selected ? '#FCD34D' : '#1E6091') + ';"></div></div>' +
+        '<div class="mt-1 flex justify-between text-[10.5px] font-mono-num kec-muted"><span>Rata² fisik</span><span>' + avg + '%</span></div>' +
+      '</button>';
+    }).join('');
+
+    const contentHtml = f.view === 'grid'
+      ? '<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">' +
+          (filtered.length ? filtered.map((p) => {
+            const dev = getDeviasi(p);
+            const hasDev = dev >= 12;
+            const opd = getOpdById(p.opdId);
+            return '<article class="civic-card civic-card-hover p-5 flex flex-col justify-between gap-3 cursor-pointer" data-prj-id="' + escapeHtml(p.id) + '">' +
+              '<div>' +
+                '<div class="flex flex-wrap items-center justify-between gap-2 mb-2">' +
+                  '<span class="font-mono-num text-[11px] font-bold text-slate-500">' + escapeHtml(p.id) + '</span>' +
+                  getStatusBadge(p.status) +
+                '</div>' +
+                '<h3 class="text-sm font-extrabold text-slate-900 leading-snug">' + escapeHtml(p.nama) + '</h3>' +
+                '<div class="mt-1.5 flex flex-wrap gap-1.5 text-[11px]">' +
+                  '<span class="badge badge-navy">' + escapeHtml(p.kecamatan) + ' • ' + escapeHtml(p.kelurahan) + '</span>' +
+                  '<span class="badge badge-neutral">' + escapeHtml(opd ? opd.singkatan : p.opdId) + '</span>' +
+                '</div>' +
+                (hasDev ? '<div class="mt-2.5 text-[11px] font-bold text-red-700 bg-red-50 border border-red-200 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5"><i data-lucide="alert-circle" class="w-3.5 h-3.5 shrink-0"></i>Deviasi terdeteksi: Keuangan +' + dev + '% di atas Fisik</div>' : '') +
+              '</div>' +
+              '<div class="space-y-2.5 pt-3 border-t border-slate-100">' +
+                '<div class="flex justify-between text-xs"><span class="text-slate-500">Pagu Simulasi</span><strong class="font-mono-num text-slate-900">' + fmtRpShort(p.pagu) + '</strong></div>' +
+                '<div><div class="flex justify-between text-[11px] font-semibold mb-1"><span>Progres Fisik</span><span class="font-mono-num">' + p.fisik + '%</span></div><div class="progress-track progress-track-sm"><div class="progress-fill" style="width:' + p.fisik + '%;background:' + getBarColor(p.fisik, hasDev) + ';"></div></div></div>' +
+                '<div><div class="flex justify-between text-[11px] font-semibold mb-1"><span>Progres Keuangan</span><span class="font-mono-num">' + p.keuangan + '%</span></div><div class="progress-track progress-track-sm"><div class="progress-fill" style="width:' + p.keuangan + '%;background:#1E6091;"></div></div></div>' +
+              '</div>' +
+            '</article>';
+          }).join('') : '<div class="civic-card p-8 text-center text-slate-500 col-span-full">Tidak ada proyek sesuai filter yang dipilih.</div>') +
+        '</div>'
+      : '<div class="civic-card overflow-hidden"><div class="table-wrap"><table class="civic-table" style="min-width:860px;"><thead><tr><th>Kode</th><th>Nama Proyek &amp; Lokasi</th><th>OPD</th><th class="text-right">Pagu (Sim.)</th><th class="text-right">Fisik</th><th class="text-right">Keuangan</th><th>Status</th></tr></thead><tbody>' +
+          (filtered.length ? filtered.map((p) => {
+            const dev = getDeviasi(p);
+            const hasDev = dev >= 12;
+            const opd = getOpdById(p.opdId);
+            return '<tr class="is-clickable" data-prj-id="' + escapeHtml(p.id) + '">' +
+              '<td class="font-mono-num text-xs font-bold text-slate-600 whitespace-nowrap">' + escapeHtml(p.id) + '</td>' +
+              '<td><div class="font-bold text-slate-900">' + escapeHtml(p.nama) + '</div><div class="text-[11px] text-slate-500">Kec. ' + escapeHtml(p.kecamatan) + ', Kel. ' + escapeHtml(p.kelurahan) + (hasDev ? ' • <span class="text-red-700 font-bold">Deviasi +' + dev + '%</span>' : '') + '</div></td>' +
+              '<td><span class="badge badge-navy">' + escapeHtml(opd ? opd.singkatan : p.opdId) + '</span></td>' +
+              '<td class="text-right font-mono-num whitespace-nowrap">' + fmtRpShort(p.pagu) + '</td>' +
+              '<td class="text-right font-mono-num font-bold ' + (hasDev ? 'text-red-700' : '') + '">' + p.fisik + '%</td>' +
+              '<td class="text-right font-mono-num font-bold text-[#1E6091]">' + p.keuangan + '%</td>' +
+              '<td>' + getStatusBadge(p.status) + '</td>' +
+            '</tr>';
+          }).join('') : '<tr><td colspan="7" class="text-center text-slate-500 py-8">Tidak ada proyek sesuai filter.</td></tr>') +
+        '</tbody></table></div></div>';
+
     container.innerHTML =
       '<div class="view-panel space-y-5">' +
-        '<section class="civic-card p-6 space-y-3">' +
-          '<div class="flex items-center gap-2"><span class="badge badge-official">Informasi APBD</span></div>' +
-          '<h2 class="text-lg font-extrabold text-slate-900">Monitoring Program dan Kegiatan</h2>' +
-          '<p class="text-sm text-slate-600 leading-relaxed">Dokumen APBD yang tersedia belum memuat daftar paket pekerjaan, lokasi kegiatan, pelaksana, maupun progres fisik masing-masing proyek. Karena itu, PantauCilegon tidak menampilkan nama proyek, nilai kontrak, atau persentase progres yang tidak dapat diverifikasi dari sumber dokumen.</p>' +
-          '<p class="text-sm text-slate-600">Informasi anggaran agregat dapat dilihat pada menu Transparansi Anggaran. Pengaduan atau aspirasi warga tetap dapat disampaikan melalui menu Aspirasi &amp; Aduan.</p>' +
-          '<button type="button" class="btn btn-primary btn-sm" data-goto="anggaran">Lihat APBD 2026</button>' +
+        '<div class="source-strip"><span class="badge badge-rpjmd">Wilayah Resmi: 8 Kec. / 43 Kel.</span><span class="badge badge-sim">Proyek, Nilai Pagu &amp; Pelaksana: Simulasi Akademik</span><span>Klik ubin kecamatan untuk memfilter lokasi proyek secara langsung.</span></div>' +
+
+        // Interactive 8-Kecamatan Map Grid
+        '<section class="civic-card p-5 space-y-3">' +
+          '<div class="flex flex-wrap items-center justify-between gap-2">' +
+            '<div><h2 class="text-base font-extrabold text-slate-900">Peta Grid 8 Kecamatan Kota Cilegon</h2><p class="text-xs text-slate-500">Data penduduk 2020 &amp; jumlah kelurahan dari RPJMD (Tabel II-1 &amp; II-2); progres fisik merupakan simulasi.</p></div>' +
+            (f.kecamatan !== 'Semua' ? '<button type="button" class="btn btn-outline btn-sm" id="btn-reset-kec">Tampilkan Semua Kecamatan</button>' : '') +
+          '</div>' +
+          '<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">' + kecTiles + '</div>' +
         '</section>' +
+
+        // Multi Filter Bar
+        '<section class="civic-card p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">' +
+          '<div class="lg:col-span-4"><label class="field-label" for="mf-q">Cari Proyek / Kelurahan</label><input id="mf-q" type="text" class="field-input" value="' + escapeHtml(f.q) + '" placeholder="Mis. drainase, Mekarsari, PRJ-2026..." /></div>' +
+          '<div class="lg:col-span-3"><label class="field-label" for="mf-status">Status</label><select id="mf-status" class="field-select">' +
+            ['Semua', 'Selesai', 'Dalam Pengerjaan', 'Perencanaan', 'Perlu Evaluasi'].map((s) => '<option value="' + s + '" ' + (f.status === s ? 'selected' : '') + '>' + s + '</option>').join('') +
+          '</select></div>' +
+          '<div class="lg:col-span-3"><label class="field-label" for="mf-opd">OPD Pengampu</label><select id="mf-opd" class="field-select">' +
+            '<option value="Semua">Semua OPD</option>' +
+            SEED.opd.slice(0, 9).map((o) => '<option value="' + o.id + '" ' + (f.opdId === o.id ? 'selected' : '') + '>' + escapeHtml(o.singkatan) + '</option>').join('') +
+          '</select></div>' +
+          '<div class="lg:col-span-2 flex gap-1.5">' +
+            '<button type="button" class="btn btn-sm flex-1 ' + (f.view === 'grid' ? 'btn-primary' : 'btn-outline') + '" id="mf-grid" aria-label="Tampilan Grid"><i data-lucide="layout-grid" class="w-4 h-4"></i></button>' +
+            '<button type="button" class="btn btn-sm flex-1 ' + (f.view === 'table' ? 'btn-primary' : 'btn-outline') + '" id="mf-table" aria-label="Tampilan Tabel"><i data-lucide="list" class="w-4 h-4"></i></button>' +
+          '</div>' +
+        '</section>' +
+
+        '<div class="text-xs text-slate-600 font-medium">Menampilkan <strong>' + filtered.length + '</strong> dari ' + state.data.projects.length + ' proyek' + (f.kecamatan !== 'Semua' ? ' di <strong>Kec. ' + escapeHtml(f.kecamatan) + '</strong>' : '') + '.</div>' +
+        contentHtml +
       '</div>';
+
+    container.querySelectorAll('[data-kec-pick]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const picked = b.getAttribute('data-kec-pick');
+        state.monitorFilters.kecamatan = state.monitorFilters.kecamatan === picked ? 'Semua' : picked;
+        renderMonitoring(container);
+      });
+    });
+    const resetK = document.getElementById('btn-reset-kec');
+    if (resetK) resetK.addEventListener('click', () => { state.monitorFilters.kecamatan = 'Semua'; renderMonitoring(container); });
+    document.getElementById('mf-q').addEventListener('input', (e) => { state.monitorFilters.q = e.target.value; renderMonitoring(container); document.getElementById('mf-q').focus(); });
+    document.getElementById('mf-status').addEventListener('change', (e) => { state.monitorFilters.status = e.target.value; renderMonitoring(container); });
+    document.getElementById('mf-opd').addEventListener('change', (e) => { state.monitorFilters.opdId = e.target.value; renderMonitoring(container); });
+    document.getElementById('mf-grid').addEventListener('click', () => { state.monitorFilters.view = 'grid'; renderMonitoring(container); });
+    document.getElementById('mf-table').addEventListener('click', () => { state.monitorFilters.view = 'table'; renderMonitoring(container); });
+    container.querySelectorAll('[data-prj-id]').forEach((el) => el.addEventListener('click', () => showProjectModal(el.getAttribute('data-prj-id'))));
     refreshIcons();
   }
 
