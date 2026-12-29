@@ -1274,3 +1274,25 @@ html, body { font-family: var(--font-sans); }
   .archive-document-card { padding: 14px; }
   .app-content p { overflow-wrap: anywhere; }
 }
+
+
+/* Readability refinement for explanatory copy and official-source archive */
+.app-content p,
+.archive-document-card p,
+.audit-callout {
+  line-height: 1.75;
+  text-align: justify;
+  text-justify: inter-word;
+}
+.app-content p {
+  max-width: 78ch;
+}
+.archive-document-card {
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  .app-content p,
+  .archive-document-card p {
+    line-height: 1.7;
+  }
+}
