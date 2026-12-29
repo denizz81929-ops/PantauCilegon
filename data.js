@@ -780,7 +780,6 @@ window.PANTAU_SEED = {
       "pelapor": "Rudi Hartono",
       "anonim": false,
       "status": "Diproses",
-      "proyekId": "PRJ-2026-001",
       "dukungan": 34,
       "foto": null,
       "timeline": [
@@ -813,7 +812,6 @@ window.PANTAU_SEED = {
       "pelapor": "Anonim (Warga)",
       "anonim": true,
       "status": "Diverifikasi",
-      "proyekId": "PRJ-2026-010",
       "dukungan": 27,
       "foto": null,
       "timeline": [
@@ -841,7 +839,6 @@ window.PANTAU_SEED = {
       "pelapor": "Siti Rahmawati",
       "anonim": false,
       "status": "Selesai",
-      "proyekId": "PRJ-2026-008",
       "dukungan": 19,
       "foto": null,
       "timeline": [
@@ -874,7 +871,6 @@ window.PANTAU_SEED = {
       "pelapor": "Nurhayati",
       "anonim": false,
       "status": "Menunggu Verifikasi",
-      "proyekId": "PRJ-2026-006",
       "dukungan": 15,
       "foto": null,
       "timeline": [
@@ -897,7 +893,6 @@ window.PANTAU_SEED = {
       "pelapor": "Hendra Wijaya",
       "anonim": false,
       "status": "Diproses",
-      "proyekId": "PRJ-2026-003",
       "dukungan": 12,
       "foto": null,
       "timeline": [
@@ -958,7 +953,6 @@ window.PANTAU_SEED = {
       "pelapor": "Fajar Maulana",
       "anonim": false,
       "status": "Selesai",
-      "proyekId": "PRJ-2026-004",
       "dukungan": 41,
       "foto": null,
       "timeline": [
@@ -986,7 +980,6 @@ window.PANTAU_SEED = {
       "pelapor": "Agus Salim",
       "anonim": false,
       "status": "Diverifikasi",
-      "proyekId": "PRJ-2026-009",
       "dukungan": 18,
       "foto": null,
       "timeline": [
