@@ -388,7 +388,7 @@
   const ROUTE_META = {
     beranda: { title: 'Beranda Ringkasan', subtitle: 'APBD resmi Kota Cilegon TA 2026 (Perda 8/2025), indikator RPJMD & pemantauan program' },
     anggaran: { title: 'Transparansi Anggaran', subtitle: 'Lampiran I resmi APBD 2026, simulasi terkalibrasi 10 OPD & target RPJMD 2021–2026' },
-    monitoring: { title: 'Monitoring Program & Proyek', subtitle: 'Peta grid 8 kecamatan, capaian fisik vs keuangan & deteksi deviasi otomatis' },
+    monitoring: { title: 'Monitoring Program & Proyek', subtitle: 'Informasi program berdasarkan dokumen yang tersedia' },
     aspirasi: { title: 'Aspirasi & Pengaduan Warga', subtitle: 'Kanal pelaporan terhubung 8 kecamatan & 43 kelurahan resmi Kota Cilegon' },
     dokumen: { title: 'Dokumen Publik & Changelog', subtitle: 'Arsip sumber hukum resmi, catatan rekonsiliasi akademik & riwayat versi prototipe' },
     tentang: { title: 'Tentang, Panduan & FAQ', subtitle: 'Profil wilayah Kota Cilegon (BPS 3672), metodologi data & panduan penggunaan' },
@@ -629,7 +629,7 @@
           '<div class="lg:col-span-7 space-y-3">' +
             '<div class="flex items-center justify-between">' +
               '<div class="flex items-center gap-2"><h2 class="text-base font-extrabold text-slate-900">Sorotan Program Prioritas</h2><span class="badge badge-sim">Simulasi</span></div>' +
-              '<button type="button" class="btn btn-ghost btn-sm" data-goto="monitoring">Semua 16 Proyek →</button>' +
+              '<button type="button" class="btn btn-ghost btn-sm" data-goto="monitoring">Data proyek belum tersedia</button>' +
             '</div>' +
             '<div class="space-y-3">' +
               priorityProjects.map((p) => {
@@ -686,7 +686,7 @@
           '<h2 class="text-base font-extrabold text-slate-900 mb-4">Alur 3 Langkah Pengawasan Publik</h2>' +
           '<div class="grid grid-cols-1 md:grid-cols-3 gap-4">' +
             '<div class="flex gap-3"><div class="w-9 h-9 rounded-full bg-[#0B3B5C] text-white font-mono-num font-bold text-sm flex items-center justify-center shrink-0">1</div><div><div class="text-sm font-bold text-slate-900">Periksa Anggaran</div><p class="text-xs text-slate-600 mt-0.5">Telusuri rincian resmi APBD 2026, perbandingan RPJMD, serta simulasi serapan OPD.</p></div></div>' +
-            '<div class="flex gap-3"><div class="w-9 h-9 rounded-full bg-[#1E6091] text-white font-mono-num font-bold text-sm flex items-center justify-center shrink-0">2</div><div><div class="text-sm font-bold text-slate-900">Pantau Lokasi Proyek</div><p class="text-xs text-slate-600 mt-0.5">Pilih kecamatan Anda dan cek keselarasan progres fisik terhadap pencairan keuangan.</p></div></div>' +
+            '<div class="flex gap-3"><div class="w-9 h-9 rounded-full bg-[#1E6091] text-white font-mono-num font-bold text-sm flex items-center justify-center shrink-0">2</div><div><div class="text-sm font-bold text-slate-900">Pantau Lokasi Proyek</div><p class="text-xs text-slate-600 mt-0.5">Data lokasi dan progres paket pekerjaan belum tersedia dalam dokumen sumber.</p></div></div>' +
             '<div class="flex gap-3"><div class="w-9 h-9 rounded-full bg-[#D97706] text-white font-mono-num font-bold text-sm flex items-center justify-center shrink-0">3</div><div><div class="text-sm font-bold text-slate-900">Laporkan &amp; Lacak Tiket</div><p class="text-xs text-slate-600 mt-0.5">Kirim temuan atau aspirasi untuk memperoleh kode tiket PCG-2026-XXX yang dapat dipantau.</p></div></div>' +
           '</div>' +
         '</section>' +
@@ -1667,7 +1667,7 @@
         '<section class="civic-card p-6 space-y-3">' +
           '<h2 class="text-base font-extrabold text-slate-900">Pertanyaan Umum (FAQ)</h2>' +
           [
-            ['Apakah semua angka APBD 2026 di aplikasi ini asli?', 'Angka makro APBD TA 2026 (Pendapatan Rp 1,94 T, Belanja Rp 2,00 T, PAD Rp 1,03 T, Transfer Rp 905,20 M, Belanja Operasi Rp 1,81 T, Belanja Modal Rp 187,77 M, BTT Rp 3,65 M, Pembiayaan Netto Rp 66 M, SILPA Rp 0) diambil langsung dari Perda Kota Cilegon Nomor 8 Tahun 2025 & Lampiran I. Adapun rincian per 10 OPD, serapan berjalan, dan 16 proyek merupakan simulasi akademik yang dikalibrasi terhadap total resmi tersebut.'],
+            ['Apakah semua angka APBD 2026 di aplikasi ini asli?', 'Angka makro APBD TA 2026 (Pendapatan Rp 1,94 T, Belanja Rp 2,00 T, PAD Rp 1,03 T, Transfer Rp 905,20 M, Belanja Operasi Rp 1,81 T, Belanja Modal Rp 187,77 M, BTT Rp 3,65 M, Pembiayaan Netto Rp 66 M, SILPA Rp 0) diambil langsung dari Perda Kota Cilegon Nomor 8 Tahun 2025 & Lampiran I. Rincian per OPD, serapan berjalan, dan progres proyek tidak ditampilkan karena tidak didukung dokumen APBD yang digunakan.'],
             ['Mengapa ada catatan selisih Rp 1,5 Miliar pada Belanja Bantuan Sosial?', 'Pada batang tubuh Perda 8/2025 Pasal 8 ayat (7) tertulis Rp 11.805.860.000, sedangkan pada Lampiran I (kode 5.1.06, cetak SIPD-RI) tertulis Rp 10.305.860.000. Penjumlahan yang cocok tepat dengan total Belanja Operasi Rp 1.810.422.260.462 adalah angka Lampiran I. Catatan ini ditampilkan sebagai praktik audit keterbukaan informasi akademik.'],
             ['Bagaimana cara menguji fitur verifikasi admin?', 'Klik tombol "Mode Admin (Simulasi)" pada bilah atas kanan. Menu Panel Admin akan terbuka sehingga Anda dapat mengubah status laporan, memperbarui progres proyek, menambah changelog, mengekspor JSON, atau mereset data simulasi.'],
             ['Apakah data laporan yang saya kirim tersimpan di internet?', 'Tidak. Seluruh interaksi laporan baru, dukungan warga (upvote), dan perubahan admin disimpan secara lokal di browser Anda (localStorage) tanpa server backend.']
