@@ -387,7 +387,7 @@
      ------------------------------------------------------------------------ */
   const ROUTE_META = {
     beranda: { title: 'Beranda Ringkasan', subtitle: 'APBD resmi Kota Cilegon TA 2026 (Perda 8/2025), indikator RPJMD & pemantauan program' },
-    anggaran: { title: 'Transparansi Anggaran', subtitle: 'Lampiran I resmi APBD 2026, simulasi terkalibrasi 10 OPD & target RPJMD 2021–2026' },
+    anggaran: { title: 'Transparansi Anggaran', subtitle: 'Lampiran I resmi APBD 2026 & target RPJMD 2021–2026' },
     monitoring: { title: 'Monitoring Program & Proyek', subtitle: 'Informasi program berdasarkan dokumen yang tersedia' },
     aspirasi: { title: 'Aspirasi & Pengaduan Warga', subtitle: 'Kanal pelaporan terhubung 8 kecamatan & 43 kelurahan resmi Kota Cilegon' },
     dokumen: { title: 'Dokumen Publik & Changelog', subtitle: 'Arsip sumber hukum resmi, catatan rekonsiliasi akademik & riwayat versi prototipe' },
