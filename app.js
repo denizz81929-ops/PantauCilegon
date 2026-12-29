@@ -767,7 +767,7 @@
           '<div class="tab-group" role="tablist" aria-label="Kategori Anggaran">' +
             '<button type="button" role="tab" aria-selected="' + (tab === 'resmi') + '" class="tab-btn ' + (tab === 'resmi' ? 'is-active' : '') + '" data-btab="resmi"><i data-lucide="file-badge" class="w-4 h-4"></i>APBD Resmi 2026</button>' +
             '<button type="button" role="tab" aria-selected="' + (tab === 'opd') + '" class="tab-btn ' + (tab === 'opd' ? 'is-active' : '') + '" data-btab="opd"><i data-lucide="building-2" class="w-4 h-4"></i>Rincian OPD (Sim.)</button>' +
-            '<button type="button" role="tab" aria-selected="' + (tab === 'rpjmd') + '" class="tab-btn ' + (tab === 'rpjmd' ? 'is-active' : '') + '" data-btab="rpjmd"><i data-lucide="target" class="w-4 h-4"></i>RPJMD &amp; IKU/IKD</button>' +
+            '<button type="button" role="tab" aria-selected="' + (tab === 'rpjmd') + '" class="tab-btn ' + (tab === 'rpjmd' ? 'is-active' : '') + '" data-btab="rpjmd"><i data-lucide="target" class="w-4 h-4"></i>RPJMD &amp; IKU/IKD</button>' +\n          '<button type="button" role="tab" aria-selected="' + (tab === 'lra') + '" class="tab-btn ' + (tab === 'lra' ? 'is-active' : '') + '" data-btab="lra"><i data-lucide="chart-no-axes-combined" class="w-4 h-4"></i>Realisasi LRA</button>' +
           '</div>' +
           '<button type="button" class="btn btn-primary btn-sm" id="btn-print-apbd"><i data-lucide="printer" class="w-4 h-4"></i>Pratinjau &amp; Cetak PDF</button>' +
         '</div>' +
@@ -887,6 +887,29 @@
         }));
       }
     }
+  }
+
+
+  function renderLra(el) {
+    const periods = (window.PANTAU_LRA && window.PANTAU_LRA.periods) || [];
+    const fmt = (n) => fmtRp(n);
+    const pct = (a, b) => b ? fmtPct((a / b) * 100, 2) : '—';
+    const rows = periods.map((p) =>
+      '<tr><td><strong>' + escapeHtml(p.label) + '</strong><div class="text-xs text-slate-500">' + escapeHtml(p.period) + ' • ' + escapeHtml(p.status) + '</div></td>' +
+      '<td class="text-right font-mono-num">' + fmt(p.revenue) + '<div class="text-xs text-slate-500">Pagu: ' + fmt(p.revenueBudget) + ' • ' + pct(p.revenue,p.revenueBudget) + '</div></td>' +
+      '<td class="text-right font-mono-num">' + fmt(p.pad) + '<div class="text-xs text-slate-500">Pagu: ' + fmt(p.padBudget) + ' • ' + pct(p.pad,p.padBudget) + '</div></td>' +
+      '<td class="text-right font-mono-num">' + fmt(p.expense) + '<div class="text-xs text-slate-500">Pagu: ' + fmt(p.expenseBudget) + ' • ' + pct(p.expense,p.expenseBudget) + '</div></td>' +
+      '<td class="text-right font-mono-num">' + fmt(p.surplus) + '</td></tr>'
+    ).join('');
+    el.innerHTML =
+      '<div class="space-y-5">' +
+      '<div class="audit-callout text-xs sm:text-sm leading-relaxed"><strong>Catatan pembacaan data:</strong> LRA audited 2025 dan LRA konsolidasi 2026 merupakan seri laporan dengan status dan periode berbeda. Data 2026 hanya mencakup Januari–April 2026. Persentase dihitung dari realisasi dibagi pagu masing-masing laporan.</div>' +
+      '<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">' +
+      periods.map((p) => '<article class="civic-card p-4"><div class="text-xs font-semibold text-slate-500">' + escapeHtml(p.label) + '</div><div class="mt-2 text-lg font-extrabold font-mono-num">' + fmtRpShort(p.revenue) + '</div><div class="text-xs text-slate-500">Pendapatan terealisasi</div><div class="mt-2 text-xs">PAD ' + fmtRpShort(p.pad) + '</div><div class="text-xs text-slate-500">' + escapeHtml(p.period) + '</div></article>').join('') +
+      '</div>' +
+      '<section class="civic-card overflow-hidden"><div class="p-4 border-b border-slate-200"><h3 class="font-extrabold text-slate-900">Perbandingan Realisasi dan Pagu</h3><p class="text-xs text-slate-500 mt-1">Persentase serapan dihitung per jenis laporan; nilai nominal dalam rupiah.</p></div><div class="table-wrap"><table class="civic-table" style="min-width:900px"><thead><tr><th>Periode / Status</th><th class="text-right">Pendapatan</th><th class="text-right">PAD</th><th class="text-right">Belanja</th><th class="text-right">Surplus</th></tr></thead><tbody>' + rows + '</tbody></table></div></section>' +
+      '<p class="text-xs text-slate-500">Sumber: dokumen LRA Kota Cilegon yang diarsipkan pada proyek. LRA BPKPAD 2025 tidak dimasukkan ke tabel konsolidasi karena cakupan pelaporannya merupakan perangkat daerah.</p>' +
+      '</div>';
   }
 
   function renderAnggaranOpd(el) {
@@ -1740,7 +1763,26 @@
         '</section>' +
       '</div>';
 
-    container.querySelectorAll('[data-doc-print]').forEach((b) => {
+
+    const archive = (window.PANTAU_LRA && window.PANTAU_LRA.documents) || [];
+    const archiveList = container.querySelector('#official-archive-list');
+    const archiveSearch = container.querySelector('#archive-search');
+    const archiveCategory = container.querySelector('#archive-category');
+    function drawArchive() {
+      if (!archiveList) return;
+      const q = (archiveSearch.value || '').toLowerCase().trim();
+      const cat = archiveCategory.value;
+      const filtered = archive.filter((d) => (!cat || d.category === cat) && (!q || [d.title,d.issuer,d.status,d.summary,d.category].join(' ').toLowerCase().includes(q)));
+      archiveList.innerHTML = filtered.length ? filtered.map((d) =>
+        '<article class="archive-document-card"><div class="flex flex-wrap items-center gap-2 mb-2"><span class="badge badge-official">' + escapeHtml(d.category) + '</span><span class="badge badge-neutral">' + escapeHtml(d.status) + '</span></div><h3 class="font-extrabold text-sm text-slate-900">' + escapeHtml(d.title) + '</h3><p class="text-xs text-slate-500 mt-1">Penerbit: ' + escapeHtml(d.issuer) + '</p><p class="text-sm text-slate-600 mt-2">' + escapeHtml(d.summary) + '</p><p class="text-xs text-slate-500 mt-3">Berkas PDF asli belum ditautkan pada repositori.</p></article>'
+      ).join('') : '<p class="text-sm text-slate-500">Tidak ada dokumen yang sesuai dengan pencarian.</p>';
+    }
+    if (archiveSearch && archiveCategory) {
+      archiveSearch.addEventListener('input', drawArchive);
+      archiveCategory.addEventListener('change', drawArchive);
+      drawArchive();
+    }
+\n    container.querySelectorAll('[data-doc-print]').forEach((b) => {
       b.addEventListener('click', () => {
         const d = SEED.documents.find((x) => x.id === b.getAttribute('data-doc-print'));
         if (!d) return;
