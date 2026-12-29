@@ -560,8 +560,8 @@
           '<div class="civic-card p-5 lg:col-span-8">' +
             '<div class="flex flex-wrap items-start justify-between gap-2 mb-4">' +
               '<div>' +
-                '<div class="flex items-center gap-2"><h2 class="text-base font-extrabold text-slate-900">Struktur Anggaran APBD Kota Cilegon (TA ' + state.year + ')</h2><span class="badge badge-official">APBD Resmi</span></div>' +
-                '<p class="text-xs text-slate-500 mt-0.5">Rincian belanja daerah berdasarkan kelompok belanja dalam Lampiran I Perda Kota Cilegon Nomor 8 Tahun 2025.</p>' +
+                '<div class="flex items-center gap-2"><h2 class="text-base font-extrabold text-slate-900">Sebaran Pagu Program per OPD (TA ' + state.year + ')</h2><span class="badge badge-official">Ilustrasi Program</span></div>' +
+                '<p class="text-xs text-slate-500 mt-0.5">Contoh pengelompokan nilai program per OPD berdasarkan rincian proyek yang ditampilkan pada prototipe.</p>' +
               '</div>' +
               '<button type="button" class="btn btn-outline btn-sm" data-goto="anggaran">Detail OPD</button>' +
             '</div>' +
@@ -699,66 +699,26 @@
     container.querySelectorAll('[data-open-project]').forEach((el) => el.addEventListener('click', () => showProjectModal(el.getAttribute('data-open-project'))));
     container.querySelectorAll('[data-open-report]').forEach((el) => el.addEventListener('click', () => showReportModal(el.getAttribute('data-open-report'))));
 
-    // Render chart from official APBD expenditure groups (not simulated OPD realization)
+    // Ilustrasi sebaran pagu program per OPD, dihitung dari rincian proyek prototipe
     if (window.Chart) {
-      const expenditureRows = SEED.officialApbd2026.rows.filter((r) =>
-        ['5.1', '5.2', '5.3'].includes(r.kode)
-      );
-      const labels = expenditureRows.map((r) => r.uraian);
-      const values = expenditureRows.map((r) => +(r.jumlah / 1e9).toFixed(2));
+      const opdLabels = ['DPUPR', 'Disdikbud', 'Dinkes', 'Disperkim', 'Dishub', 'DLH', 'Dinsos', 'Disnaker & Dinkop UKM', 'Diskominfo'];
+      const opdIds = ['OPD-01', 'OPD-02', 'OPD-03', 'OPD-04', 'OPD-05', 'OPD-06', 'OPD-07', 'OPD-08', 'OPD-09'];
+      const opdValues = opdIds.map((id) => +(SEED.projects.filter((p) => p.opdId === id).reduce((sum, p) => sum + Number(p.pagu || 0), 0) / 1e9).toFixed(2));
       const ctx1 = document.getElementById('chart-beranda-opd');
-      if (ctx1) {
-        activeCharts.push(new Chart(ctx1, {
-          type: 'bar',
-          data: {
-            labels,
-            datasets: [{
-              label: 'Pagu APBD Resmi (Miliar Rp)',
-              data: values,
-              backgroundColor: ['#0B3B5C', '#1E6091', '#D97706'],
-              borderRadius: 6,
-              barPercentage: 0.72
-            }]
-          },
-          options: {
-            indexAxis: 'y',
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: { display: false },
-              tooltip: { callbacks: { label: (ctx) => 'Pagu: Rp ' + ctx.parsed.x.toLocaleString('id-ID') + ' M' } }
-            },
-            scales: {
-              x: { beginAtZero: true, grid: { color: '#E2E8F0' }, ticks: { font: { family: 'JetBrains Mono', size: 10 }, callback: (v) => v + ' M' } },
-              y: { grid: { display: false }, ticks: { font: { family: 'Plus Jakarta Sans', size: 10.5 } } }
-            }
-          }
-        }));
-      }
-
+      if (ctx1) activeCharts.push(new Chart(ctx1, {
+        type: 'bar',
+        data: { labels: opdLabels, datasets: [{ label: 'Pagu Program (Miliar Rp)', data: opdValues, backgroundColor: '#1E6091', borderRadius: 6, barPercentage: 0.72 }] },
+        options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: { callbacks: { label: (ctx) => 'Pagu program: Rp ' + ctx.parsed.x.toLocaleString('id-ID') + ' M' } } },
+          scales: { x: { beginAtZero: true, grid: { color: '#E2E8F0' }, ticks: { font: { family: 'JetBrains Mono', size: 10 }, callback: (v) => v + ' M' } }, y: { grid: { display: false }, ticks: { font: { family: 'Plus Jakarta Sans', size: 10.5 } } } }
+        }
+      }));
       const ctx2 = document.getElementById('chart-beranda-belanja');
       if (ctx2) {
         const t = SEED.officialApbd2026.totals;
-        activeCharts.push(new Chart(ctx2, {
-          type: 'doughnut',
-          data: {
-            labels: ['Belanja Pegawai', 'Barang & Jasa', 'Belanja Modal', 'Hibah', 'Bansos & Subsidi', 'BTT'],
-            datasets: [{
-              data: [985.300650896, 737.947497566, 187.771148038, 76.436252, 10.73786, 3.6483345],
-              backgroundColor: ['#0B3B5C', '#1E6091', '#059669', '#D97706', '#0284C7', '#DC2626'],
-              borderWidth: 2,
-              borderColor: '#FFFFFF'
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            cutout: '58%',
-            plugins: {
-              legend: { position: 'bottom', labels: { font: { family: 'Plus Jakarta Sans', size: 10.5 }, boxWidth: 10, padding: 8 } },
-              tooltip: { callbacks: { label: (ctx) => ctx.label + ': Rp ' + ctx.parsed.toLocaleString('id-ID') + ' M (' + ((ctx.parsed / (t.belanja / 1e9)) * 100).toFixed(1) + '%)' } }
-            }
-          }
+        activeCharts.push(new Chart(ctx2, { type: 'doughnut',
+          data: { labels: ['Belanja Pegawai', 'Barang & Jasa', 'Belanja Modal', 'Hibah', 'Bansos & Subsidi', 'BTT'], datasets: [{ data: [985.300650896, 737.947497566, 187.771148038, 76.436252, 10.73786, 3.6483345], backgroundColor: ['#0B3B5C', '#1E6091', '#059669', '#D97706', '#0284C7', '#DC2626'], borderWidth: 2, borderColor: '#FFFFFF' }] },
+          options: { responsive: true, maintainAspectRatio: false, cutout: '58%', plugins: { legend: { position: 'bottom', labels: { font: { family: 'Plus Jakarta Sans', size: 10.5 }, boxWidth: 10, padding: 8 } }, tooltip: { callbacks: { label: (ctx) => ctx.label + ': Rp ' + ctx.parsed.toLocaleString('id-ID') + ' M (' + ((ctx.parsed / (t.belanja / 1e9)) * 100).toFixed(1) + '%)' } } } }
         }));
       }
     }
