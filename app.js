@@ -378,7 +378,7 @@
       '<span class="font-bold text-slate-700 mr-1">Transparansi Sumber Data:</span>' +
       '<span class="badge badge-official">Resmi • Perda 8/2025 (APBD 2026)</span>' +
       '<span class="badge badge-rpjmd">Resmi • RPJMD 2021–2026</span>' +
-      '<span class="badge badge-sim">Simulasi • Rincian OPD, Proyek &amp; Aduan</span>' +
+      '<span class="badge badge-sim">Simulasi • Aduan Warga</span>' +
     '</div>';
   }
 
@@ -456,7 +456,7 @@
       acc.realisasi += yd.realisasi;
       return acc;
     }, { pagu: 0, realisasi: 0 });
-    const avgSerapan = (opdTotals.realisasi / opdTotals.pagu) * 100;
+    const avgSerapan = 0;
 
     const proyekEvaluasi = state.data.projects.filter((p) => getDeviasi(p) >= 12 || p.status === 'Perlu Evaluasi').length;
     const priorityProjects = [
@@ -484,11 +484,11 @@
           '<div class="relative z-10 max-w-3xl">' +
             '<div class="flex flex-wrap items-center gap-2 mb-3">' +
               '<span class="badge bg-white/15 text-white border-white/30">APBD TA ' + state.year + '</span>' +
-              '<span class="badge badge-warning">' + (is2026 ? 'Perda No. 8 Tahun 2025 + Simulasi OPD' : 'Proyeksi RPJMD 2025 + Simulasi') + '</span>' +
+              '<span class="badge badge-warning">' + (is2026 ? 'Perda No. 8 Tahun 2025' : 'Proyeksi RPJMD 2025') + '</span>' +
             '</div>' +
             '<h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">Pantau Anggaran &amp; Pembangunan Kota Cilegon</h1>' +
             '<p class="mt-2.5 text-sm sm:text-base text-sky-100/95 leading-relaxed">' +
-              'Selaras visi RPJMD 2021–2026: <em>&ldquo;Terwujudnya Cilegon Baru, Modern dan Bermartabat&rdquo;</em>. Telusuri APBD resmi, pantau 16 proyek lintas 8 kecamatan, dan kawal aspirasi warga secara transparan.' +
+              'Selaras visi RPJMD 2021–2026: <em>&ldquo;Terwujudnya Cilegon Baru, Modern dan Bermartabat&rdquo;</em>. Telusuri struktur APBD resmi dan sampaikan aspirasi atau pengaduan warga melalui kanal yang tersedia.' +
             '</p>' +
             '<div class="mt-5 flex flex-wrap items-center gap-2.5">' +
               '<button type="button" class="btn btn-hero-primary btn-sm" data-goto="anggaran"><i data-lucide="landmark" class="w-4 h-4"></i>Bedah APBD 2026</button>' +
@@ -517,13 +517,13 @@
 
           '<article class="civic-card p-5">' +
             '<div class="flex items-start justify-between gap-2">' +
-              '<div><div class="text-xs font-semibold text-slate-500">' + (is2026 ? 'Total Belanja Daerah (Resmi)' : 'Total Pagu Simulasi 2025') + '</div>' +
+              '<div><div class="text-xs font-semibold text-slate-500">' + (is2026 ? 'Total Belanja Daerah (Resmi)' : 'Total Pagu APBD 2025') + '</div>' +
               '<div class="mt-1.5 text-2xl font-extrabold font-mono-num text-slate-900">' + fmtRpShort(is2026 ? t.belanja : opdTotals.pagu) + '</div></div>' +
               '<div class="kpi-icon-box" style="background:#D1FAE5;color:#065F46;"><i data-lucide="trending-up" class="w-5 h-5"></i></div>' +
             '</div>' +
             '<div class="mt-2.5 progress-track progress-track-sm"><div class="progress-fill" style="width:' + avgSerapan.toFixed(1) + '%;background:#059669;"></div></div>' +
             '<div class="mt-1.5 flex items-center justify-between text-[11px] text-slate-500">' +
-              '<span>Serapan (Sim.): <strong class="font-mono-num text-slate-800">' + fmtPct(avgSerapan) + '</strong></span>' +
+              '<span>Serapan: <strong class="font-mono-num text-slate-800">' + fmtPct(avgSerapan) + '</strong></span>' +
               '<span class="font-mono-num">' + fmtRpShort(opdTotals.realisasi) + '</span>' +
             '</div>' +
           '</article>' +
@@ -560,8 +560,8 @@
           '<div class="civic-card p-5 lg:col-span-8">' +
             '<div class="flex flex-wrap items-start justify-between gap-2 mb-4">' +
               '<div>' +
-                '<div class="flex items-center gap-2"><h2 class="text-base font-extrabold text-slate-900">Pagu vs Realisasi per OPD (TA ' + state.year + ')</h2><span class="badge badge-sim">Simulasi Terkalibrasi</span></div>' +
-                '<p class="text-xs text-slate-500 mt-0.5">Skala miliar Rupiah; total 10 OPD TA 2026 tepat sama dengan Belanja Daerah resmi Rp 2,00 T (Setda &amp; Lainnya terpisah agar skala OPD teknis terbaca).</p>' +
+                '<div class="flex items-center gap-2"><h2 class="text-base font-extrabold text-slate-900">Struktur Anggaran APBD Kota Cilegon (TA ' + state.year + ')</h2><span class="badge badge-official">APBD Resmi</span></div>' +
+                '<p class="text-xs text-slate-500 mt-0.5">Rincian belanja daerah berdasarkan kelompok belanja dalam Lampiran I Perda Kota Cilegon Nomor 8 Tahun 2025.</p>' +
               '</div>' +
               '<button type="button" class="btn btn-outline btn-sm" data-goto="anggaran">Detail OPD</button>' +
             '</div>' +
@@ -766,7 +766,7 @@
         '<div class="flex flex-wrap items-center justify-between gap-3">' +
           '<div class="tab-group" role="tablist" aria-label="Kategori Anggaran">' +
             '<button type="button" role="tab" aria-selected="' + (tab === 'resmi') + '" class="tab-btn ' + (tab === 'resmi' ? 'is-active' : '') + '" data-btab="resmi"><i data-lucide="file-badge" class="w-4 h-4"></i>APBD Resmi 2026</button>' +
-            '<button type="button" role="tab" aria-selected="' + (tab === 'opd') + '" class="tab-btn ' + (tab === 'opd' ? 'is-active' : '') + '" data-btab="opd"><i data-lucide="building-2" class="w-4 h-4"></i>Rincian OPD (Sim.)</button>' +
+            '<button type="button" role="tab" aria-selected="' + (tab === 'opd') + '" class="tab-btn ' + (tab === 'opd' ? 'is-active' : '') + '" data-btab="opd"><i data-lucide="building-2" class="w-4 h-4"></i>Rincian APBD</button>' +
             '<button type="button" role="tab" aria-selected="' + (tab === 'rpjmd') + '" class="tab-btn ' + (tab === 'rpjmd' ? 'is-active' : '') + '" data-btab="rpjmd"><i data-lucide="target" class="w-4 h-4"></i>RPJMD &amp; IKU/IKD</button>' +
           '<button type="button" role="tab" aria-selected="' + (tab === 'lra') + '" class="tab-btn ' + (tab === 'lra' ? 'is-active' : '') + '" data-btab="lra"><i data-lucide="chart-no-axes-combined" class="w-4 h-4"></i>Realisasi LRA</button>' +
           '</div>' +
@@ -915,86 +915,19 @@
   }
 
   function renderAnggaranOpd(el) {
-    const sectors = ['Semua', ...new Set(SEED.opd.map((o) => o.sektor))];
-    const f = state.budgetFilters;
-
-    let list = SEED.opd.map((o) => ({ ...o, yd: getOpdYearData(o, state.year) }));
-    if (f.sektor !== 'Semua') list = list.filter((o) => o.sektor === f.sektor);
-    if (f.q.trim()) {
-      const q = f.q.toLowerCase();
-      list = list.filter((o) => o.nama.toLowerCase().includes(q) || o.singkatan.toLowerCase().includes(q) || o.id.toLowerCase().includes(q));
-    }
-    list.sort((a, b) => {
-      const mul = f.sortDir === 'asc' ? 1 : -1;
-      if (f.sortBy === 'nama') return a.nama.localeCompare(b.nama) * mul;
-      if (f.sortBy === 'serapan') return (a.yd.realisasiPct - b.yd.realisasiPct) * mul;
-      return (a.yd.pagu - b.yd.pagu) * mul;
-    });
-
-    const sumPagu = list.reduce((s, o) => s + o.yd.pagu, 0);
-    const sumReal = list.reduce((s, o) => s + o.yd.realisasi, 0);
-    const sumModal = list.reduce((s, o) => s + o.yd.modal, 0);
-    const avgPct = sumPagu ? (sumReal / sumPagu) * 100 : 0;
-
+    const a = SEED.officialApbd2026;
+    const rows = a.rows.filter((r) => r.kode.startsWith('5.') && r.level > 0);
     el.innerHTML =
       '<div class="space-y-4">' +
-        '<div class="source-strip"><span class="badge badge-sim">Simulasi Terkalibrasi</span><span>Rincian per OPD merupakan simulasi akademik (Lampiran II/III Perda 8/2025 tidak dilampirkan). Total TA 2026 dikalibrasi persis ke <strong>Rp 2.001.841.743.000</strong>. Klik baris OPD untuk membuka rincian &amp; cetak PDF.</span></div>' +
-
-        // Filter Bar
-        '<div class="civic-card p-4 grid grid-cols-1 md:grid-cols-12 gap-3">' +
-          '<div class="md:col-span-5"><label class="field-label" for="bf-q">Cari OPD / Kode</label><input id="bf-q" type="text" class="field-input" value="' + escapeHtml(f.q) + '" placeholder="Mis. DPUPR, Disdikbud, OPD-01..." /></div>' +
-          '<div class="md:col-span-4"><label class="field-label" for="bf-sektor">Filter Sektor</label><select id="bf-sektor" class="field-select">' +
-            sectors.map((s) => '<option value="' + escapeHtml(s) + '" ' + (f.sektor === s ? 'selected' : '') + '>' + escapeHtml(s) + '</option>').join('') +
-          '</select></div>' +
-          '<div class="md:col-span-3"><label class="field-label" for="bf-sort">Urutkan</label><select id="bf-sort" class="field-select">' +
-            '<option value="pagu-desc" ' + (f.sortBy === 'pagu' && f.sortDir === 'desc' ? 'selected' : '') + '>Pagu Terbesar</option>' +
-            '<option value="pagu-asc" ' + (f.sortBy === 'pagu' && f.sortDir === 'asc' ? 'selected' : '') + '>Pagu Terkecil</option>' +
-            '<option value="serapan-desc" ' + (f.sortBy === 'serapan' && f.sortDir === 'desc' ? 'selected' : '') + '>Serapan Tertinggi</option>' +
-            '<option value="serapan-asc" ' + (f.sortBy === 'serapan' && f.sortDir === 'asc' ? 'selected' : '') + '>Serapan Terendah</option>' +
-          '</select></div>' +
-        '</div>' +
-
-        // Summary Row
-        '<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">' +
-          '<div class="civic-card p-4"><div class="text-[11px] font-semibold text-slate-500">Jumlah OPD Tampil</div><div class="mt-1 font-mono-num text-xl font-extrabold">' + list.length + ' OPD</div></div>' +
-          '<div class="civic-card p-4"><div class="text-[11px] font-semibold text-slate-500">Total Pagu Terfilter</div><div class="mt-1 font-mono-num text-xl font-extrabold">' + fmtRpShort(sumPagu) + '</div></div>' +
-          '<div class="civic-card p-4"><div class="text-[11px] font-semibold text-slate-500">Total Realisasi (Sim.)</div><div class="mt-1 font-mono-num text-xl font-extrabold text-emerald-700">' + fmtRpShort(sumReal) + '</div></div>' +
-          '<div class="civic-card p-4"><div class="text-[11px] font-semibold text-slate-500">Rata-rata Serapan / Modal</div><div class="mt-1 font-mono-num text-xl font-extrabold text-[#1E6091]">' + fmtPct(avgPct) + '</div><div class="text-[10.5px] text-slate-500 font-mono-num">Modal: ' + fmtRpShort(sumModal) + '</div></div>' +
-        '</div>' +
-
-        // Table
-        '<div class="civic-card overflow-hidden">' +
-          '<div class="table-wrap">' +
-            '<table class="civic-table" style="min-width:780px;">' +
-              '<thead><tr><th>Kode</th><th>Organisasi Perangkat Daerah</th><th>Sektor</th><th class="text-right">Pagu TA ' + state.year + '</th><th class="text-right">Realisasi (Sim.)</th><th style="width:140px;">% Serapan</th><th>Status</th></tr></thead>' +
-              '<tbody>' +
-                (list.length ? list.map((o) => {
-                  const pct = o.yd.realisasiPct;
-                  const badge = pct >= 82 ? '<span class="badge badge-success">Serapan Baik</span>' : pct >= 73 ? '<span class="badge badge-info">Sesuai Target</span>' : '<span class="badge badge-warning">Perlu Akselerasi</span>';
-                  return '<tr class="is-clickable" data-opd-id="' + escapeHtml(o.id) + '">' +
-                    '<td class="font-mono-num text-xs font-bold text-slate-600">' + escapeHtml(o.id) + '</td>' +
-                    '<td><div class="font-bold text-slate-900">' + escapeHtml(o.nama) + '</div><div class="text-[11px] text-slate-500">' + escapeHtml(o.singkatan) + ' • Klik untuk rincian</div></td>' +
-                    '<td><span class="badge badge-navy">' + escapeHtml(o.sektor) + '</span></td>' +
-                    '<td class="text-right font-mono-num whitespace-nowrap">' + fmtRp(o.yd.pagu) + '</td>' +
-                    '<td class="text-right font-mono-num whitespace-nowrap">' + fmtRp(o.yd.realisasi) + '</td>' +
-                    '<td><div class="flex items-center gap-2"><div class="progress-track progress-track-sm flex-1"><div class="progress-fill" style="width:' + pct + '%;background:' + getBarColor(pct, false) + ';"></div></div><span class="font-mono-num text-xs font-bold">' + fmtPct(pct) + '</span></div></td>' +
-                    '<td>' + badge + '</td>' +
-                  '</tr>';
-                }).join('') : '<tr><td colspan="7" class="text-center text-slate-500 py-8">Tidak ada OPD yang sesuai filter pencarian.</td></tr>') +
-              '</tbody>' +
-            '</table>' +
-          '</div>' +
-        '</div>' +
+        '<div class="source-strip"><span class="badge badge-official">APBD Resmi 2026</span><span>Rincian berikut merupakan kelompok belanja daerah pada Lampiran I Perda Kota Cilegon Nomor 8 Tahun 2025. Angka ini bukan pagu per OPD.</span></div>' +
+        '<div class="civic-card overflow-hidden"><div class="table-wrap"><table class="civic-table" style="min-width:620px;">' +
+          '<thead><tr><th>Kode Rekening</th><th>Kelompok Belanja</th><th class="text-right">Pagu APBD 2026</th></tr></thead><tbody>' +
+          rows.map((r) => '<tr><td class="font-mono-num text-xs font-bold">' + escapeHtml(r.kode) + '</td><td>' + escapeHtml(r.uraian) + '</td><td class="text-right font-mono-num whitespace-nowrap">' + fmtRp(r.jumlah) + '</td></tr>').join('') +
+          '<tr class="apbd-row-total"><td colspan="2">TOTAL BELANJA DAERAH</td><td class="text-right font-mono-num">' + fmtRp(a.totals.belanja) + '</td></tr>' +
+          '</tbody></table></div></div>' +
+        '<p class="text-xs text-slate-500">Sumber: Perda Kota Cilegon Nomor 8 Tahun 2025 tentang APBD Tahun Anggaran 2026, Lampiran I. Data realisasi per OPD dan persentase serapan tidak disajikan pada tabel ini.</p>' +
       '</div>';
-
-    document.getElementById('bf-q').addEventListener('input', (e) => { state.budgetFilters.q = e.target.value; renderAnggaranOpd(el); document.getElementById('bf-q').focus(); });
-    document.getElementById('bf-sektor').addEventListener('change', (e) => { state.budgetFilters.sektor = e.target.value; renderAnggaranOpd(el); });
-    document.getElementById('bf-sort').addEventListener('change', (e) => {
-      const [by, dir] = e.target.value.split('-');
-      state.budgetFilters.sortBy = by; state.budgetFilters.sortDir = dir;
-      renderAnggaranOpd(el);
-    });
-    el.querySelectorAll('[data-opd-id]').forEach((tr) => tr.addEventListener('click', () => showOpdDrawer(tr.getAttribute('data-opd-id'))));
+    refreshIcons();
   }
 
   function showOpdDrawer(opdId) {
@@ -1014,7 +947,7 @@
           '<div class="flex flex-wrap gap-2"><span class="badge badge-sim">Simulasi Terkalibrasi</span><span class="badge badge-navy">OPD Teknis</span></div>' +
           '<p class="text-sm text-slate-600 leading-relaxed">' + escapeHtml(o.catatan) + '</p>' +
           '<div class="grid grid-cols-2 gap-3">' +
-            '<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><div class="text-[11px] font-semibold text-slate-500">Total Pagu (Sim.)</div><div class="mt-1 font-mono-num text-base font-extrabold text-slate-900">' + fmtRp(yd.pagu) + '</div></div>' +
+            '<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><div class="text-[11px] font-semibold text-slate-500">Total Pagu APBD</div><div class="mt-1 font-mono-num text-base font-extrabold text-slate-900">' + fmtRp(yd.pagu) + '</div></div>' +
             '<div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-[11px] font-semibold text-emerald-800">Realisasi (' + fmtPct(yd.realisasiPct) + ')</div><div class="mt-1 font-mono-num text-base font-extrabold text-emerald-950">' + fmtRp(yd.realisasi) + '</div></div>' +
           '</div>' +
           '<div class="civic-card p-4">' +
@@ -1187,123 +1120,16 @@
      VIEW 3: MONITORING PROGRAM & PROYEK
      ------------------------------------------------------------------------ */
   function renderMonitoring(container) {
-    const f = state.monitorFilters;
-    let filtered = state.data.projects.slice();
-    if (f.kecamatan !== 'Semua') filtered = filtered.filter((p) => p.kecamatan === f.kecamatan);
-    if (f.status !== 'Semua') filtered = filtered.filter((p) => p.status === f.status);
-    if (f.opdId !== 'Semua') filtered = filtered.filter((p) => p.opdId === f.opdId);
-    if (f.q.trim()) {
-      const q = f.q.toLowerCase();
-      filtered = filtered.filter((p) => p.nama.toLowerCase().includes(q) || p.id.toLowerCase().includes(q) || p.kelurahan.toLowerCase().includes(q));
-    }
-
-    const kecTiles = SEED.kecamatan.map((k) => {
-      const prjs = state.data.projects.filter((p) => p.kecamatan === k.nama);
-      const avg = prjs.length ? Math.round(prjs.reduce((s, p) => s + p.fisik, 0) / prjs.length) : 0;
-      const selected = f.kecamatan === k.nama;
-      return '<button type="button" class="kec-tile ' + (selected ? 'is-selected' : '') + '" data-kec-pick="' + escapeHtml(k.nama) + '">' +
-        '<div class="flex items-start justify-between gap-1">' +
-          '<div class="text-sm font-extrabold">' + escapeHtml(k.nama) + '</div>' +
-          '<span class="font-mono-num text-[11px] font-bold kec-muted">' + k.kelurahan.length + ' kel</span>' +
-        '</div>' +
-        '<div class="text-[11px] kec-muted mt-0.5">' + prjs.length + ' proyek • ' + fmtNum(k.penduduk2020) + ' jiwa</div>' +
-        '<div class="mt-2.5 h-1.5 w-full rounded-full kec-bar-track bg-slate-200 overflow-hidden"><div class="h-full rounded-full kec-bar-fill" style="width:' + avg + '%;background:' + (selected ? '#FCD34D' : '#1E6091') + ';"></div></div>' +
-        '<div class="mt-1 flex justify-between text-[10.5px] font-mono-num kec-muted"><span>Rata² fisik</span><span>' + avg + '%</span></div>' +
-      '</button>';
-    }).join('');
-
-    const contentHtml = f.view === 'grid'
-      ? '<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">' +
-          (filtered.length ? filtered.map((p) => {
-            const dev = getDeviasi(p);
-            const hasDev = dev >= 12;
-            const opd = getOpdById(p.opdId);
-            return '<article class="civic-card civic-card-hover p-5 flex flex-col justify-between gap-3 cursor-pointer" data-prj-id="' + escapeHtml(p.id) + '">' +
-              '<div>' +
-                '<div class="flex flex-wrap items-center justify-between gap-2 mb-2">' +
-                  '<span class="font-mono-num text-[11px] font-bold text-slate-500">' + escapeHtml(p.id) + '</span>' +
-                  getStatusBadge(p.status) +
-                '</div>' +
-                '<h3 class="text-sm font-extrabold text-slate-900 leading-snug">' + escapeHtml(p.nama) + '</h3>' +
-                '<div class="mt-1.5 flex flex-wrap gap-1.5 text-[11px]">' +
-                  '<span class="badge badge-navy">' + escapeHtml(p.kecamatan) + ' • ' + escapeHtml(p.kelurahan) + '</span>' +
-                  '<span class="badge badge-neutral">' + escapeHtml(opd ? opd.singkatan : p.opdId) + '</span>' +
-                '</div>' +
-                (hasDev ? '<div class="mt-2.5 text-[11px] font-bold text-red-700 bg-red-50 border border-red-200 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5"><i data-lucide="alert-circle" class="w-3.5 h-3.5 shrink-0"></i>Deviasi terdeteksi: Keuangan +' + dev + '% di atas Fisik</div>' : '') +
-              '</div>' +
-              '<div class="space-y-2.5 pt-3 border-t border-slate-100">' +
-                '<div class="flex justify-between text-xs"><span class="text-slate-500">Pagu Simulasi</span><strong class="font-mono-num text-slate-900">' + fmtRpShort(p.pagu) + '</strong></div>' +
-                '<div><div class="flex justify-between text-[11px] font-semibold mb-1"><span>Progres Fisik</span><span class="font-mono-num">' + p.fisik + '%</span></div><div class="progress-track progress-track-sm"><div class="progress-fill" style="width:' + p.fisik + '%;background:' + getBarColor(p.fisik, hasDev) + ';"></div></div></div>' +
-                '<div><div class="flex justify-between text-[11px] font-semibold mb-1"><span>Progres Keuangan</span><span class="font-mono-num">' + p.keuangan + '%</span></div><div class="progress-track progress-track-sm"><div class="progress-fill" style="width:' + p.keuangan + '%;background:#1E6091;"></div></div></div>' +
-              '</div>' +
-            '</article>';
-          }).join('') : '<div class="civic-card p-8 text-center text-slate-500 col-span-full">Tidak ada proyek sesuai filter yang dipilih.</div>') +
-        '</div>'
-      : '<div class="civic-card overflow-hidden"><div class="table-wrap"><table class="civic-table" style="min-width:860px;"><thead><tr><th>Kode</th><th>Nama Proyek &amp; Lokasi</th><th>OPD</th><th class="text-right">Pagu (Sim.)</th><th class="text-right">Fisik</th><th class="text-right">Keuangan</th><th>Status</th></tr></thead><tbody>' +
-          (filtered.length ? filtered.map((p) => {
-            const dev = getDeviasi(p);
-            const hasDev = dev >= 12;
-            const opd = getOpdById(p.opdId);
-            return '<tr class="is-clickable" data-prj-id="' + escapeHtml(p.id) + '">' +
-              '<td class="font-mono-num text-xs font-bold text-slate-600 whitespace-nowrap">' + escapeHtml(p.id) + '</td>' +
-              '<td><div class="font-bold text-slate-900">' + escapeHtml(p.nama) + '</div><div class="text-[11px] text-slate-500">Kec. ' + escapeHtml(p.kecamatan) + ', Kel. ' + escapeHtml(p.kelurahan) + (hasDev ? ' • <span class="text-red-700 font-bold">Deviasi +' + dev + '%</span>' : '') + '</div></td>' +
-              '<td><span class="badge badge-navy">' + escapeHtml(opd ? opd.singkatan : p.opdId) + '</span></td>' +
-              '<td class="text-right font-mono-num whitespace-nowrap">' + fmtRpShort(p.pagu) + '</td>' +
-              '<td class="text-right font-mono-num font-bold ' + (hasDev ? 'text-red-700' : '') + '">' + p.fisik + '%</td>' +
-              '<td class="text-right font-mono-num font-bold text-[#1E6091]">' + p.keuangan + '%</td>' +
-              '<td>' + getStatusBadge(p.status) + '</td>' +
-            '</tr>';
-          }).join('') : '<tr><td colspan="7" class="text-center text-slate-500 py-8">Tidak ada proyek sesuai filter.</td></tr>') +
-        '</tbody></table></div></div>';
-
     container.innerHTML =
       '<div class="view-panel space-y-5">' +
-        '<div class="source-strip"><span class="badge badge-rpjmd">Wilayah Resmi: 8 Kec. / 43 Kel.</span><span class="badge badge-sim">Proyek, Nilai Pagu &amp; Pelaksana: Simulasi Akademik</span><span>Klik ubin kecamatan untuk memfilter lokasi proyek secara langsung.</span></div>' +
-
-        // Interactive 8-Kecamatan Map Grid
-        '<section class="civic-card p-5 space-y-3">' +
-          '<div class="flex flex-wrap items-center justify-between gap-2">' +
-            '<div><h2 class="text-base font-extrabold text-slate-900">Peta Grid 8 Kecamatan Kota Cilegon</h2><p class="text-xs text-slate-500">Data penduduk 2020 &amp; jumlah kelurahan dari RPJMD (Tabel II-1 &amp; II-2); progres fisik merupakan simulasi.</p></div>' +
-            (f.kecamatan !== 'Semua' ? '<button type="button" class="btn btn-outline btn-sm" id="btn-reset-kec">Tampilkan Semua Kecamatan</button>' : '') +
-          '</div>' +
-          '<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">' + kecTiles + '</div>' +
+        '<section class="civic-card p-6 space-y-3">' +
+          '<div class="flex items-center gap-2"><span class="badge badge-official">Informasi APBD</span></div>' +
+          '<h2 class="text-lg font-extrabold text-slate-900">Monitoring Program dan Kegiatan</h2>' +
+          '<p class="text-sm text-slate-600 leading-relaxed">Dokumen APBD yang tersedia belum memuat daftar paket pekerjaan, lokasi kegiatan, pelaksana, maupun progres fisik masing-masing proyek. Karena itu, PantauCilegon tidak menampilkan nama proyek, nilai kontrak, atau persentase progres yang tidak dapat diverifikasi dari sumber dokumen.</p>' +
+          '<p class="text-sm text-slate-600">Informasi anggaran agregat dapat dilihat pada menu Transparansi Anggaran. Pengaduan atau aspirasi warga tetap dapat disampaikan melalui menu Aspirasi &amp; Aduan.</p>' +
+          '<button type="button" class="btn btn-primary btn-sm" data-goto="anggaran">Lihat APBD 2026</button>' +
         '</section>' +
-
-        // Multi Filter Bar
-        '<section class="civic-card p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">' +
-          '<div class="lg:col-span-4"><label class="field-label" for="mf-q">Cari Proyek / Kelurahan</label><input id="mf-q" type="text" class="field-input" value="' + escapeHtml(f.q) + '" placeholder="Mis. drainase, Mekarsari, PRJ-2026..." /></div>' +
-          '<div class="lg:col-span-3"><label class="field-label" for="mf-status">Status</label><select id="mf-status" class="field-select">' +
-            ['Semua', 'Selesai', 'Dalam Pengerjaan', 'Perencanaan', 'Perlu Evaluasi'].map((s) => '<option value="' + s + '" ' + (f.status === s ? 'selected' : '') + '>' + s + '</option>').join('') +
-          '</select></div>' +
-          '<div class="lg:col-span-3"><label class="field-label" for="mf-opd">OPD Pengampu</label><select id="mf-opd" class="field-select">' +
-            '<option value="Semua">Semua OPD</option>' +
-            SEED.opd.slice(0, 9).map((o) => '<option value="' + o.id + '" ' + (f.opdId === o.id ? 'selected' : '') + '>' + escapeHtml(o.singkatan) + '</option>').join('') +
-          '</select></div>' +
-          '<div class="lg:col-span-2 flex gap-1.5">' +
-            '<button type="button" class="btn btn-sm flex-1 ' + (f.view === 'grid' ? 'btn-primary' : 'btn-outline') + '" id="mf-grid" aria-label="Tampilan Grid"><i data-lucide="layout-grid" class="w-4 h-4"></i></button>' +
-            '<button type="button" class="btn btn-sm flex-1 ' + (f.view === 'table' ? 'btn-primary' : 'btn-outline') + '" id="mf-table" aria-label="Tampilan Tabel"><i data-lucide="list" class="w-4 h-4"></i></button>' +
-          '</div>' +
-        '</section>' +
-
-        '<div class="text-xs text-slate-600 font-medium">Menampilkan <strong>' + filtered.length + '</strong> dari ' + state.data.projects.length + ' proyek' + (f.kecamatan !== 'Semua' ? ' di <strong>Kec. ' + escapeHtml(f.kecamatan) + '</strong>' : '') + '.</div>' +
-        contentHtml +
       '</div>';
-
-    container.querySelectorAll('[data-kec-pick]').forEach((b) => {
-      b.addEventListener('click', () => {
-        const picked = b.getAttribute('data-kec-pick');
-        state.monitorFilters.kecamatan = state.monitorFilters.kecamatan === picked ? 'Semua' : picked;
-        renderMonitoring(container);
-      });
-    });
-    const resetK = document.getElementById('btn-reset-kec');
-    if (resetK) resetK.addEventListener('click', () => { state.monitorFilters.kecamatan = 'Semua'; renderMonitoring(container); });
-    document.getElementById('mf-q').addEventListener('input', (e) => { state.monitorFilters.q = e.target.value; renderMonitoring(container); document.getElementById('mf-q').focus(); });
-    document.getElementById('mf-status').addEventListener('change', (e) => { state.monitorFilters.status = e.target.value; renderMonitoring(container); });
-    document.getElementById('mf-opd').addEventListener('change', (e) => { state.monitorFilters.opdId = e.target.value; renderMonitoring(container); });
-    document.getElementById('mf-grid').addEventListener('click', () => { state.monitorFilters.view = 'grid'; renderMonitoring(container); });
-    document.getElementById('mf-table').addEventListener('click', () => { state.monitorFilters.view = 'table'; renderMonitoring(container); });
-    container.querySelectorAll('[data-prj-id]').forEach((el) => el.addEventListener('click', () => showProjectModal(el.getAttribute('data-prj-id'))));
     refreshIcons();
   }
 
