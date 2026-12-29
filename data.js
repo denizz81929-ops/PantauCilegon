@@ -1362,7 +1362,7 @@ window.PANTAU_SEED = {
         }
       ]
     }
-  ]
+  ],
   "reports": [
     {
       "tiket": "PCG-2026-001",
