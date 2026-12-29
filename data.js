@@ -766,7 +766,603 @@ window.PANTAU_SEED = {
     }
   ],
   "opd": [],
-  "projects": [],
+  "projects": [
+    {
+      "id": "PRJ-2026-001",
+      "tahun": 2026,
+      "nama": "Normalisasi Drainase Primer & Kolam Retensi Koridor Jombang",
+      "opdId": "OPD-01",
+      "sektor": "Infrastruktur & PU",
+      "kecamatan": "Jombang",
+      "kelurahan": "Jombang Wetan",
+      "pagu": 14800000000,
+      "fisik": 61,
+      "keuangan": 82,
+      "status": "Perlu Evaluasi",
+      "pelaksana": "PT Baja Karya Mandiri (Simulasi)",
+      "targetSelesai": "Des 2026",
+      "sumber": "Prioritas Pengendalian Banjir RPJMD",
+      "deskripsi": "Pekerjaan pengerukan sedimen, pemasangan box culvert, dan pembangunan kolam retensi berkapasitas mikro untuk meredam genangan pada kawasan padat perdagangan Pasar Kranggot.",
+      "catatanPengawasan": "Terdeteksi deviasi keuangan +21% di atas progres fisik. Rekomendasi evaluasi kurva-S dan audit mutu dinding penahan saluran sebelum pencairan termin berikutnya.",
+      "milestones": [
+        {
+          "judul": "Survei hidrolika & pengukuran topografi",
+          "selesai": true,
+          "tanggal": "Feb 2026"
+        },
+        {
+          "judul": "Lelang & penandatanganan kontrak",
+          "selesai": true,
+          "tanggal": "Apr 2026"
+        },
+        {
+          "judul": "Pekerjaan box culvert segmen A–B",
+          "selesai": true,
+          "tanggal": "Agu 2026"
+        },
+        {
+          "judul": "Pengerukan kolam retensi & pintu air",
+          "selesai": false,
+          "tanggal": "Nov 2026"
+        },
+        {
+          "judul": "Uji alir & serah terima sementara (PHO)",
+          "selesai": false,
+          "tanggal": "Des 2026"
+        }
+      ]
+    },
+    {
+      "id": "PRJ-2026-002",
+      "tahun": 2026,
+      "nama": "Rekonstruksi Jalan Lingkar & Akses Industri Ciwandan Segmen II",
+      "opdId": "OPD-01",
+      "sektor": "Infrastruktur & PU",
+      "kecamatan": "Ciwandan",
+      "kelurahan": "Tegalratu",
+      "pagu": 18500000000,
+      "fisik": 84,
+      "keuangan": 81,
+      "status": "Dalam Pengerjaan",
+      "pelaksana": "PT Banten Asphaltindo (Simulasi)",
+      "targetSelesai": "Des 2026",
+      "sumber": "IKD Jalan Kondisi Mantap (92,8%)",
+      "deskripsi": "Peningkatan perkerasan kaku (rigid pavement) untuk menahan beban truk logistik industri berat menuju kawasan pelabuhan.",
+      "catatanPengawasan": "Progres fisik melampaui serapan keuangan (+3%). Pekerjaan sesuai jadwal dengan pengaturan lalu lintas bergantian di malam hari.",
+      "milestones": [
+        {
+          "judul": "Pembersihan & galian dasar jalan",
+          "selesai": true,
+          "tanggal": "Mar 2026"
+        },
+        {
+          "judul": "Pengecoran rigid pavement jalur 1",
+          "selesai": true,
+          "tanggal": "Jul 2026"
+        },
+        {
+          "judul": "Pengecoran rigid pavement jalur 2",
+          "selesai": true,
+          "tanggal": "Okt 2026"
+        },
+        {
+          "judul": "Marka jalan, guardrail & bahu beton",
+          "selesai": false,
+          "tanggal": "Des 2026"
+        }
+      ]
+    },
+    {
+      "id": "PRJ-2026-003",
+      "tahun": 2026,
+      "nama": "Perluasan Jaringan SPAM & Sambungan Rumah Air Minum Layak",
+      "opdId": "OPD-01",
+      "sektor": "Infrastruktur & PU",
+      "kecamatan": "Citangkil",
+      "kelurahan": "Kebonsari",
+      "pagu": 12200000000,
+      "fisik": 76,
+      "keuangan": 74,
+      "status": "Dalam Pengerjaan",
+      "pelaksana": "PT Tirta Selat Sunda (Simulasi)",
+      "targetSelesai": "Des 2026",
+      "sumber": "IKD Akses Air Minum Layak (47,54%)",
+      "deskripsi": "Pemasangan pipa distribusi HDPE sekunder dan penambahan sambungan rumah tangga di permukiman sekitar Lebakdenok–Kebonsari.",
+      "catatanPengawasan": "Koordinasi penggalian bahu jalan dengan utilitas listrik berlangsung baik.",
+      "milestones": [
+        {
+          "judul": "Pemasangan pipa transmisi utama 3,2 km",
+          "selesai": true,
+          "tanggal": "Jun 2026"
+        },
+        {
+          "judul": "Uji tekan & pencucian pipa",
+          "selesai": true,
+          "tanggal": "Sep 2026"
+        },
+        {
+          "judul": "Pemasangan 850 sambungan meter rumah",
+          "selesai": false,
+          "tanggal": "Des 2026"
+        }
+      ]
+    },
+    {
+      "id": "PRJ-2026-004",
+      "tahun": 2026,
+      "nama": "Penyaluran 5.000 Beasiswa Full Sarjana Tahap Akhir",
+      "opdId": "OPD-02",
+      "sektor": "Pendidikan",
+      "kecamatan": "Purwakarta",
+      "kelurahan": "Purwakarta",
+      "pagu": 35100000000,
+      "fisik": 94,
+      "keuangan": 92,
+      "status": "Selesai",
+      "pelaksana": "Tim Verifikasi Disdikbud (Simulasi)",
+      "targetSelesai": "Nov 2026",
+      "sumber": "Tabel VI-8 RPJMD (Target 5.000 Mahasiswa)",
+      "deskripsi": "Program unggulan beasiswa penuh jenjang S1/D4 bagi mahasiswa berprestasi dan keluarga kurang mampu berdomisili Kota Cilegon.",
+      "catatanPengawasan": "Seluruh kuota termin semester ganjil 2026 telah terverifikasi NIK/KTM dan disalurkan ke rekening perguruan tinggi mitra.",
+      "milestones": [
+        {
+          "judul": "Pembukaan portal pendaftaran & seleksi berkas",
+          "selesai": true,
+          "tanggal": "Feb 2026"
+        },
+        {
+          "judul": "Verifikasi faktual domisili & kampus",
+          "selesai": true,
+          "tanggal": "Mei 2026"
+        },
+        {
+          "judul": "Penetapan SK & pencairan tahap 1",
+          "selesai": true,
+          "tanggal": "Jul 2026"
+        },
+        {
+          "judul": "Pencairan tahap 2 & monitoring IPK",
+          "selesai": true,
+          "tanggal": "Nov 2026"
+        }
+      ]
+    },
+    {
+      "id": "PRJ-2026-005",
+      "tahun": 2026,
+      "nama": "Rehabilitasi Ruang Kelas & Laboratorium SMP Negeri Wilayah Cibeber",
+      "opdId": "OPD-02",
+      "sektor": "Pendidikan",
+      "kecamatan": "Cibeber",
+      "kelurahan": "Kalitimbang",
+      "pagu": 8450000000,
+      "fisik": 100,
+      "keuangan": 97,
+      "status": "Selesai",
+      "pelaksana": "CV Krakatau Sarana (Simulasi)",
+      "targetSelesai": "Okt 2026",
+      "sumber": "SPM Pendidikan & Misi 2 RPJMD",
+      "deskripsi": "Perbaikan atap baja ringan, plafon akustik, lantai keramik, serta pengadaan perangkat laboratorium IPA dan TIK.",
+      "catatanPengawasan": "Pekerjaan rampung tepat waktu dan telah melewati uji fungsi ruang kelas bersama komite sekolah.",
+      "milestones": [
+        {
+          "judul": "Pembongkaran rangka lama & struktur atap",
+          "selesai": true,
+          "tanggal": "Apr 2026"
+        },
+        {
+          "judul": "Pemasangan rangka baja ringan & plafon",
+          "selesai": true,
+          "tanggal": "Jul 2026"
+        },
+        {
+          "judul": "Pengadaan meja kursi & perangkat lab",
+          "selesai": true,
+          "tanggal": "Sep 2026"
+        },
+        {
+          "judul": "PHO & serah terima ke sekolah",
+          "selesai": true,
+          "tanggal": "Okt 2026"
+        }
+      ]
+    },
+    {
+      "id": "PRJ-2026-006",
+      "tahun": 2026,
+      "nama": "Peningkatan Fasilitas, Utilitas & Alat Medis Puskesmas Pulomerak",
+      "opdId": "OPD-03",
+      "sektor": "Kesehatan",
+      "kecamatan": "Pulomerak",
+      "kelurahan": "Mekarsari",
+      "pagu": 6800000000,
+      "fisik": 58,
+      "keuangan": 72,
+      "status": "Perlu Evaluasi",
+      "pelaksana": "PT Medika Nusantara Sejahtera (Simulasi)",
+      "targetSelesai": "Des 2026",
+      "sumber": "Tabel VI-8 RPJMD (9 Puskesmas Handal)",
+      "deskripsi": "Renovasi ruang rawat inap bersalin, instalasi gas medis, genset cadangan, dan pembaruan USG serta alat laboratorium.",
+      "catatanPengawasan": "Deviasi +14%: pembayaran uang muka pengadaan alkes impor sudah tercatat namun pengiriman unit tersendat di pelabuhan. Perlu percepatan jadwal instalasi.",
+      "milestones": [
+        {
+          "judul": "Desain teknis ruang bersalin & IPAL",
+          "selesai": true,
+          "tanggal": "Mar 2026"
+        },
+        {
+          "judul": "Renovasi fisik struktur dalam",
+          "selesai": true,
+          "tanggal": "Agu 2026"
+        },
+        {
+          "judul": "Pengiriman & instalasi alat medis utama",
+          "selesai": false,
+          "tanggal": "Nov 2026"
+        },
+        {
+          "judul": "Kalibrasi alkes & izin operasional",
+          "selesai": false,
+          "tanggal": "Des 2026"
+        }
+      ]
+    },
+    {
+      "id": "PRJ-2026-007",
+      "tahun": 2026,
+      "nama": "Pengembangan Instalasi Gawat Darurat Terpadu & Digitalisasi RSUD",
+      "opdId": "OPD-03",
+      "sektor": "Kesehatan",
+      "kecamatan": "Purwakarta",
+      "kelurahan": "Pabean",
+      "pagu": 19500000000,
+      "fisik": 89,
+      "keuangan": 86,
+      "status": "Dalam Pengerjaan",
+      "pelaksana": "PT Graha Konstruksi Utama (Simulasi)",
+      "targetSelesai": "Des 2026",
+      "sumber": "Misi 3 RPJMD (Peningkatan Kelas RSUD)",
+      "deskripsi": "Perluasan zona triase IGD, ruang isolasi tekanan negatif, dan integrasi rekam medis elektronik terhubung ke antrean daring.",
+      "catatanPengawasan": "Progres fisik dan keuangan berimbang dengan mutu pekerjaan memuaskan.",
+      "milestones": [
+        {
+          "judul": "Struktur beton lantai 1–2",
+          "selesai": true,
+          "tanggal": "Mei 2026"
+        },
+        {
+          "judul": "Pemasangan HVAC tekanan negatif",
+          "selesai": true,
+          "tanggal": "Sep 2026"
+        },
+        {
+          "judul": "Integrasi modul SIMRS & uji coba",
+          "selesai": false,
+          "tanggal": "Des 2026"
+        }
+      ]
+    },
+    {
+      "id": "PRJ-2026-008",
+      "tahun": 2026,
+      "nama": "Pembangunan Taman Kelurahan & Ruang Terbuka Publik Cilegon",
+      "opdId": "OPD-04",
+      "sektor": "Perumahan & RTH",
+      "kecamatan": "Cilegon",
+      "kelurahan": "Bagendung",
+      "pagu": 2500000000,
+      "fisik": 100,
+      "keuangan": 96,
+      "status": "Selesai",
+      "pelaksana": "CV Hijau Lestari (Simulasi)",
+      "targetSelesai": "Sep 2026",
+      "sumber": "Tabel VI-8 RPJMD (43 RTH Publik)",
+      "deskripsi": "Penataan lahan fasos/fasum menjadi taman ramah anak lengkap dengan jogging track, area baca, drainase resapan, dan lampu tenaga surya.",
+      "catatanPengawasan": "Sudah dibuka untuk masyarakat dan dikelola bersama karang taruna setempat.",
+      "milestones": [
+        {
+          "judul": "Pematangan lahan & drainase resapan",
+          "selesai": true,
+          "tanggal": "Apr 2026"
+        },
+        {
+          "judul": "Konstruksi jalur lari & gazebo",
+          "selesai": true,
+          "tanggal": "Jul 2026"
+        },
+        {
+          "judul": "Penanaman pohon peneduh & PJU surya",
+          "selesai": true,
+          "tanggal": "Sep 2026"
+        }
+      ]
+    },
+    {
+      "id": "PRJ-2026-009",
+      "tahun": 2026,
+      "nama": "Penataan Kawasan Permukiman Kumuh & PSU Lingkungan Pesisir",
+      "opdId": "OPD-04",
+      "sektor": "Perumahan & RTH",
+      "kecamatan": "Pulomerak",
+      "kelurahan": "Tamansari",
+      "pagu": 9600000000,
+      "fisik": 48,
+      "keuangan": 63,
+      "status": "Perlu Evaluasi",
+      "pelaksana": "PT Karya Pesisir Banten (Simulasi)",
+      "targetSelesai": "Des 2026",
+      "sumber": "IKD Kawasan Kumuh Ditangani (100%)",
+      "deskripsi": "Peningkatan jalan lingkungan paving block, saluran air limbah domestik komunal, dan perbaikan sarana persampahan di pesisir Merak.",
+      "catatanPengawasan": "Deviasi +15%: terkendala curah hujan dan penyesuaian titik lahan warga pada jalur pipa komunal.",
+      "milestones": [
+        {
+          "judul": "Rembug warga & penandaan batas jalan",
+          "selesai": true,
+          "tanggal": "Mar 2026"
+        },
+        {
+          "judul": "Paving block blok 1–3",
+          "selesai": true,
+          "tanggal": "Agu 2026"
+        },
+        {
+          "judul": "IPAL komunal & sumur resapan",
+          "selesai": false,
+          "tanggal": "Nov 2026"
+        },
+        {
+          "judul": "Finishing & pemeriksaan akhir",
+          "selesai": false,
+          "tanggal": "Des 2026"
+        }
+      ]
+    },
+    {
+      "id": "PRJ-2026-010",
+      "tahun": 2026,
+      "nama": "Pemasangan 420 Titik PJU Pintar LED Koridor Grogol–Cilegon",
+      "opdId": "OPD-05",
+      "sektor": "Perhubungan",
+      "kecamatan": "Grogol",
+      "kelurahan": "Kotasari",
+      "pagu": 7400000000,
+      "fisik": 81,
+      "keuangan": 78,
+      "status": "Dalam Pengerjaan",
+      "pelaksana": "PT Cahaya Elektrik Daerah (Simulasi)",
+      "targetSelesai": "Des 2026",
+      "sumber": "Prioritas Keselamatan Jalan Kota",
+      "deskripsi": "Penggantian lampu jalan lama dengan LED hemat energi bersensor cahaya & pemantauan gangguan otomatis dari pusat kontrol.",
+      "catatanPengawasan": "340 titik telah menyala normal; tersisa 80 titik persimpangan Gerem–Rawa Arum.",
+      "milestones": [
+        {
+          "judul": "Inventarisasi tiang & pengadaan luminer",
+          "selesai": true,
+          "tanggal": "Apr 2026"
+        },
+        {
+          "judul": "Pemasangan 250 titik tahap 1",
+          "selesai": true,
+          "tanggal": "Agu 2026"
+        },
+        {
+          "judul": "Pemasangan 170 titik tahap 2 & telemetry",
+          "selesai": false,
+          "tanggal": "Des 2026"
+        }
+      ]
+    },
+    {
+      "id": "PRJ-2026-011",
+      "tahun": 2026,
+      "nama": "Revitalisasi Fasilitas TPS 3R & Pemantauan Kualitas Udara",
+      "opdId": "OPD-06",
+      "sektor": "Lingkungan Hidup",
+      "kecamatan": "Grogol",
+      "kelurahan": "Rawa Arum",
+      "pagu": 6200000000,
+      "fisik": 74,
+      "keuangan": 71,
+      "status": "Dalam Pengerjaan",
+      "pelaksana": "PT Eco Industri Banten (Simulasi)",
+      "targetSelesai": "Des 2026",
+      "sumber": "Mitigasi Kawasan Industri & RPJMD",
+      "deskripsi": "Pembangunan mesin pencacah organik TPS 3R terpadu dan penambahan dua unit sensor kualitas udara ambien real-time dekat permukiman.",
+      "catatanPengawasan": "Sensor udara sedang tahap kalibrasi bersama laboratorium lingkungan.",
+      "milestones": [
+        {
+          "judul": "Pembangunan hanggar pemilahan TPS 3R",
+          "selesai": true,
+          "tanggal": "Jun 2026"
+        },
+        {
+          "judul": "Pemasangan mesin komposter & pencacah",
+          "selesai": true,
+          "tanggal": "Okt 2026"
+        },
+        {
+          "judul": "Aktivasi 2 sensor kualitas udara ambien",
+          "selesai": false,
+          "tanggal": "Des 2026"
+        }
+      ]
+    },
+    {
+      "id": "PRJ-2026-012",
+      "tahun": 2026,
+      "nama": "Digitalisasi DTKS & Penyaluran Bansos Tepat Sasaran",
+      "opdId": "OPD-07",
+      "sektor": "Sosial & Kesra",
+      "kecamatan": "Cibeber",
+      "kelurahan": "Kedaleman",
+      "pagu": 5800000000,
+      "fisik": 96,
+      "keuangan": 94,
+      "status": "Selesai",
+      "pelaksana": "Tim Terpadu Dinsos (Simulasi)",
+      "targetSelesai": "Nov 2026",
+      "sumber": "IKU Penurunan Kemiskinan (3,11%)",
+      "deskripsi": "Verifikasi lapangan berbasis aplikasi geospasial dan integrasi data penerima santunan serta bantuan pangan non-tunai di 8 kecamatan.",
+      "catatanPengawasan": "Tingkat kecocokan data naik signifikan pasca musyawarah kelurahan.",
+      "milestones": [
+        {
+          "judul": "Pelatihan operator 43 kelurahan",
+          "selesai": true,
+          "tanggal": "Mar 2026"
+        },
+        {
+          "judul": "Verifikasi & validasi lapangan",
+          "selesai": true,
+          "tanggal": "Jul 2026"
+        },
+        {
+          "judul": "Rekonsiliasi & publikasi ringkasan",
+          "selesai": true,
+          "tanggal": "Nov 2026"
+        }
+      ]
+    },
+    {
+      "id": "PRJ-2026-013",
+      "tahun": 2026,
+      "nama": "Pelatihan Vokasi Industri & Sertifikasi 2.000 Tenaga Kerja",
+      "opdId": "OPD-08",
+      "sektor": "Ekonomi & Naker",
+      "kecamatan": "Citangkil",
+      "kelurahan": "Warnasari",
+      "pagu": 11000000000,
+      "fisik": 79,
+      "keuangan": 76,
+      "status": "Dalam Pengerjaan",
+      "pelaksana": "BLK & Mitra Industri (Simulasi)",
+      "targetSelesai": "Des 2026",
+      "sumber": "Tabel VI-8 RPJMD (Target 25rb Lap. Kerja)",
+      "deskripsi": "Pelatihan pengelasan, otomasi kelistrikan, K3 petrokimia, dan literasi digital dilengkapi sertifikasi kompetensi kerja.",
+      "catatanPengawasan": "1.580 peserta sudah menyelesaikan ujian kompetensi; gelombang akhir berjalan hingga Desember.",
+      "milestones": [
+        {
+          "judul": "Gelombang 1–2 (900 peserta)",
+          "selesai": true,
+          "tanggal": "Jun 2026"
+        },
+        {
+          "judul": "Gelombang 3 (680 peserta)",
+          "selesai": true,
+          "tanggal": "Okt 2026"
+        },
+        {
+          "judul": "Gelombang 4 & job matching industri",
+          "selesai": false,
+          "tanggal": "Des 2026"
+        }
+      ]
+    },
+    {
+      "id": "PRJ-2026-014",
+      "tahun": 2026,
+      "nama": "Pengembangan Kampung UMK Batik & Kuliner Khas Cilegon",
+      "opdId": "OPD-08",
+      "sektor": "Ekonomi & Naker",
+      "kecamatan": "Cilegon",
+      "kelurahan": "Ciwaduk",
+      "pagu": 3641000000,
+      "fisik": 20,
+      "keuangan": 18,
+      "status": "Perencanaan",
+      "pelaksana": "Swakelola DKUKM (Simulasi)",
+      "targetSelesai": "Des 2026",
+      "sumber": "Tabel VI-8 RPJMD (2 Jenis Kampung UMK)",
+      "deskripsi": "Penataan galeri display bersama, pelatihan pengemasan digital, dan katalog daring untuk perajin batik lokal serta kuliner khas.",
+      "catatanPengawasan": "Tahap penetapan lokasi sentra dan penyusunan SOP pengelolaan bersama paguyuban UMK.",
+      "milestones": [
+        {
+          "judul": "Kurasi 100 pelaku UMK binaan",
+          "selesai": true,
+          "tanggal": "Agu 2026"
+        },
+        {
+          "judul": "Desain gerai & identitas kemasan",
+          "selesai": false,
+          "tanggal": "Okt 2026"
+        },
+        {
+          "judul": "Peluncuran katalog & festival UMK",
+          "selesai": false,
+          "tanggal": "Des 2026"
+        }
+      ]
+    },
+    {
+      "id": "PRJ-2026-015",
+      "tahun": 2026,
+      "nama": "Integrasi Satu Data Anggaran & Portal SPBE Pantau Layanan",
+      "opdId": "OPD-09",
+      "sektor": "Tata Kelola & SPBE",
+      "kecamatan": "Purwakarta",
+      "kelurahan": "Kotabumi",
+      "pagu": 5400000000,
+      "fisik": 88,
+      "keuangan": 84,
+      "status": "Dalam Pengerjaan",
+      "pelaksana": "PT Digital Pemerintahan (Simulasi)",
+      "targetSelesai": "Des 2026",
+      "sumber": "Misi 1 & 5 RPJMD (Command Center & SPBE)",
+      "deskripsi": "Pembangunan API interoperabilitas antar OPD untuk visualisasi terbuka realisasi program, pengaduan warga, dan indikator kinerja daerah.",
+      "catatanPengawasan": "Uji penetrasi keamanan & integrasi SSO pegawai telah lulus.",
+      "milestones": [
+        {
+          "judul": "Arsitektur metadata & API gateway",
+          "selesai": true,
+          "tanggal": "Apr 2026"
+        },
+        {
+          "judul": "Uji coba dashboard publik & aduan",
+          "selesai": true,
+          "tanggal": "Sep 2026"
+        },
+        {
+          "judul": "Bimbingan teknis admin 10 OPD",
+          "selesai": false,
+          "tanggal": "Des 2026"
+        }
+      ]
+    },
+    {
+      "id": "PRJ-2026-016",
+      "tahun": 2026,
+      "nama": "Pembangunan Gedung Fasilitas Komunitas & Olahraga Cibeber",
+      "opdId": "OPD-04",
+      "sektor": "Perumahan & RTH",
+      "kecamatan": "Ciwandan",
+      "kelurahan": "Banjarnegara",
+      "pagu": 5250000000,
+      "fisik": 15,
+      "keuangan": 12,
+      "status": "Perencanaan",
+      "pelaksana": "Tahap Tender Ulang (Simulasi)",
+      "targetSelesai": "Q1 2027",
+      "sumber": "Tabel VI-8 RPJMD (8 Fasilitas Hobby)",
+      "deskripsi": "Penyediaan ruang terbuka komunitas pemuda, lapangan serbaguna ramah difabel, dan taman edukasi lingkungan.",
+      "catatanPengawasan": "Menunggu finalisasi evaluasi dokumen penawaran tender ulang agar kualitas konstruksi terjamin.",
+      "milestones": [
+        {
+          "judul": "Sertifikasi status lahan aset daerah",
+          "selesai": true,
+          "tanggal": "Mei 2026"
+        },
+        {
+          "judul": "Review gambar kerja & RAB",
+          "selesai": true,
+          "tanggal": "Sep 2026"
+        },
+        {
+          "judul": "Tender konstruksi & penetapan pemenang",
+          "selesai": false,
+          "tanggal": "Des 2026"
+        }
+      ]
+    }
+  ]
   "reports": [
     {
       "tiket": "PCG-2026-001",
