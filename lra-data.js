@@ -1,6 +1,7 @@
 /* Dataset sumber resmi tambahan PantauCilegon.
    Rencana KUA/PPAS, APBD perubahan, dan realisasi LRA adalah tahapan berbeda. */
-window.PANTAU_LRA = {\n  sourceFolderUrl: "https://drive.google.com/drive/folders/1-4lG3GtOIJBAaMF73aBOypfomH09MYtY",
+window.PANTAU_LRA = {
+  sourceFolderUrl: "https://drive.google.com/drive/folders/1-4lG3GtOIJBAaMF73aBOypfomH09MYtY",
   periods: [
     {id:"audited-2025",label:"LRA Kota Cilegon TA 2025 (Audited)",period:"1 Januari–31 Desember 2025",status:"Audited",source:"LRA Kota Cilegon 2025 dan 2024 (Audited)",revenue:2123104073761.14,revenueBudget:2150509637554,pad:975582124301.14,padBudget:921833438491,expense:2021407801255.14,expenseBudget:2175254764787,surplus:101696272506},
     {id:"consolidated-apr-2026",label:"LRA Konsolidasi per 30 April 2026",period:"1 Januari–30 April 2026",status:"Konsolidasi sementara",source:"LRA Konsolidasi per 30 April 2026",revenue:495697397294,revenueBudget:1935841743000,pad:246097778900,padBudget:1030644278423,expense:465581900343,expenseBudget:2001841743000,surplus:30115496951}
