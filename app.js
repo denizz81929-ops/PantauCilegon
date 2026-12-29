@@ -767,7 +767,8 @@
           '<div class="tab-group" role="tablist" aria-label="Kategori Anggaran">' +
             '<button type="button" role="tab" aria-selected="' + (tab === 'resmi') + '" class="tab-btn ' + (tab === 'resmi' ? 'is-active' : '') + '" data-btab="resmi"><i data-lucide="file-badge" class="w-4 h-4"></i>APBD Resmi 2026</button>' +
             '<button type="button" role="tab" aria-selected="' + (tab === 'opd') + '" class="tab-btn ' + (tab === 'opd' ? 'is-active' : '') + '" data-btab="opd"><i data-lucide="building-2" class="w-4 h-4"></i>Rincian OPD (Sim.)</button>' +
-            '<button type="button" role="tab" aria-selected="' + (tab === 'rpjmd') + '" class="tab-btn ' + (tab === 'rpjmd' ? 'is-active' : '') + '" data-btab="rpjmd"><i data-lucide="target" class="w-4 h-4"></i>RPJMD &amp; IKU/IKD</button>' +\n          '<button type="button" role="tab" aria-selected="' + (tab === 'lra') + '" class="tab-btn ' + (tab === 'lra' ? 'is-active' : '') + '" data-btab="lra"><i data-lucide="chart-no-axes-combined" class="w-4 h-4"></i>Realisasi LRA</button>' +
+            '<button type="button" role="tab" aria-selected="' + (tab === 'rpjmd') + '" class="tab-btn ' + (tab === 'rpjmd' ? 'is-active' : '') + '" data-btab="rpjmd"><i data-lucide="target" class="w-4 h-4"></i>RPJMD &amp; IKU/IKD</button>' +
+          '<button type="button" role="tab" aria-selected="' + (tab === 'lra') + '" class="tab-btn ' + (tab === 'lra' ? 'is-active' : '') + '" data-btab="lra"><i data-lucide="chart-no-axes-combined" class="w-4 h-4"></i>Realisasi LRA</button>' +
           '</div>' +
           '<button type="button" class="btn btn-primary btn-sm" id="btn-print-apbd"><i data-lucide="printer" class="w-4 h-4"></i>Pratinjau &amp; Cetak PDF</button>' +
         '</div>' +
@@ -786,6 +787,7 @@
     const sub = document.getElementById('anggaran-subview');
     if (tab === 'resmi') renderAnggaranResmi(sub);
     else if (tab === 'opd') renderAnggaranOpd(sub);
+    else if (tab === 'lra') renderLra(sub);
     else renderAnggaranRpjmd(sub);
     refreshIcons();
   }
@@ -1782,7 +1784,8 @@
       archiveCategory.addEventListener('change', drawArchive);
       drawArchive();
     }
-\n    container.querySelectorAll('[data-doc-print]').forEach((b) => {
+
+    container.querySelectorAll('[data-doc-print]').forEach((b) => {
       b.addEventListener('click', () => {
         const d = SEED.documents.find((x) => x.id === b.getAttribute('data-doc-print'));
         if (!d) return;
