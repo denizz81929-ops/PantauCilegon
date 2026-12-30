@@ -1714,6 +1714,18 @@
      ------------------------------------------------------------------------ */
   function renderTentang(container) {
     const cp = SEED.meta.cityProfile;
+    // Titik tengah perkiraan untuk orientasi peta tiap kecamatan.
+    // Peta dasar OpenStreetMap; bukan pengganti peta batas hukum.
+    const kecMapCenters = {
+      ciwandan: [-6.025, 105.940],
+      citangkil: [-6.005, 105.985],
+      pulomerak: [-5.930, 105.995],
+      purwakarta: [-5.970, 106.015],
+      grogol: [-5.955, 106.000],
+      cilegon: [-6.005, 106.025],
+      jombang: [-6.015, 106.045],
+      cibeber: [-6.045, 106.045]
+    };
     container.innerHTML =
       '<div class="view-panel space-y-6">' +
         '<section class="civic-card p-6 space-y-3">' +
@@ -1738,6 +1750,28 @@
               '<tr><td class="font-bold text-slate-900">' + escapeHtml(k.nama) + '</td><td class="text-xs">' + escapeHtml(k.pusat) + '</td><td class="text-right font-mono-num">' + k.luasHa.toLocaleString('id-ID') + '</td><td class="text-right font-mono-num">' + fmtNum(k.penduduk2020) + '</td><td class="text-right font-mono-num">' + fmtNum(k.kepadatan2020) + '</td><td class="text-[11.5px] text-slate-600">' + escapeHtml(k.kelurahan.join(', ')) + ' <span class="badge badge-neutral ml-1">' + k.kelurahan.length + '</span></td></tr>'
             ).join('') +
           '</tbody></table></div>' +
+        '</section>' +
+
+        '<section class="civic-card p-5 space-y-4">' +
+          '<div class="flex flex-wrap items-start justify-between gap-2">' +
+            '<div><h2 class="text-base font-extrabold text-slate-900">Peta 8 Kecamatan Kota Cilegon</h2><p class="text-xs text-slate-500 mt-1">Peta interaktif untuk melihat lokasi dan konteks geografis setiap kecamatan. Geser atau perbesar peta untuk menjelajah.</p></div>' +
+            '<span class="badge badge-rpjmd">8 Kecamatan</span>' +
+          '</div>' +
+          '<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">' +
+            SEED.kecamatan.map((k) => {
+              const center = kecMapCenters[k.id] || [-6.005, 106.005];
+              const lat = center[0], lon = center[1], d = 0.035;
+              const bbox = [lon-d, lat-d, lon+d, lat+d].join('%2C');
+              const mapUrl = 'https://www.openstreetmap.org/?mlat=' + lat + '&mlon=' + lon + '#map=14/' + lat + '/' + lon;
+              const embedUrl = 'https://www.openstreetmap.org/export/embed.html?bbox=' + bbox + '&layer=mapnik&marker=' + lat + '%2C' + lon;
+              return '<article class="rounded-xl border border-slate-200 overflow-hidden bg-white">' +
+                '<div class="px-4 py-3"><h3 class="font-extrabold text-sm text-slate-900">Kecamatan ' + escapeHtml(k.nama) + '</h3><p class="text-xs text-slate-500 mt-0.5">' + escapeHtml(k.pusat) + ' • ' + k.kelurahan.length + ' kelurahan</p></div>' +
+                '<iframe class="district-map-frame" title="Peta Kecamatan ' + escapeHtml(k.nama) + '" src="' + embedUrl + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>' +
+                '<div class="px-4 py-3 flex items-center justify-between gap-2"><span class="text-[11px] text-slate-500">Peta dasar: OpenStreetMap</span><a class="text-xs font-bold text-sky-700 hover:underline" href="' + mapUrl + '" target="_blank" rel="noopener">Buka peta besar ↗</a></div>' +
+              '</article>';
+            }).join('') +
+          '</div>' +
+          '<p class="text-[11px] text-slate-500">Catatan: penanda menunjukkan titik orientasi kecamatan, bukan garis batas administratif resmi. Data batas wilayah perlu menggunakan shapefile/GeoJSON resmi dari instansi geospasial.</p>' +
         '</section>' +
 
         '<section class="civic-card p-6 space-y-3">' +
